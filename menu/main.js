@@ -11,11 +11,7 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    cartItems.push({
-      name: obj.name,
-      price: obj.price,
-      quantity,
-    });
+    cartItems.push({ ...obj, quantity });
   }
 };
 
@@ -58,8 +54,6 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
     return cartItems;
   }
   let show = true;
-  let str = 0;
-  let stp = 10;
 
   while (show) {
     showMenu(data, str, stp, categoryName);
@@ -67,38 +61,24 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
       `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`
     );
 
-    const rawAnswer = await userAnswer("Pilih menu pilihan anda : ");
-    const answer = String(rawAnswer).trim().toLowerCase();
-
-    if (answer === "keluar") {
-      show = false;
-    } else if (answer === "next" || answer === ">") {
-      if (stp < data.length) {
-        str += 10;
-        stp += 10;
-      }
-    } else if (answer === "prev" || answer === "<") {
-      if (str >= 10) {
-        str -= 10;
-        stp -= 10;
-      }
+    if (answer.toLowerCase() == "keluar") {
+      open = false;
     } else {
       const idx = verifyUserInput.menuItem(answer, data.length);
       const itemSelect = typeof idx === "number" ? data[idx] : undefined;
 
       if (itemSelect) {
-        const quan = Number(await userAnswer("Masukan jumlah item : "));
-        if (verifyUserInput.quantity(quan)) {
+        const quan = parseInt(await userAnswer("Masukan jumlah item : "));
+        if (verifyUserInput.quantiy(quan)) {
           addToCart(itemSelect, quan);
           console.log("Berhasil ditambahkan ke Keranjang");
-
-          const contRaw = await userAnswer(
-            "Apakah ingin lanjut berbelanja ? (ya/tidak) : "
-          );
-          const cont = String(contRaw).trim().toLowerCase();
-
-          if (cont === "tidak" || cont === "t") {
-            show = false;
+          const cont = (
+            await userAnswer("Apakah ingin lanjut berbelanja ? (ya/tidak) : ")
+          )
+            .trim()
+            .toLowerCase();
+          if (cont.toLowerCase() === "tidak" || cont.toLowerCase() === "t") {
+            open = false;
           }
         } else {
           console.log("Jumlah tidak valid");
@@ -107,8 +87,8 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
         console.log("Pilihan tidak ada!!");
       }
     }
+    console.clear();
   }
-
   return cartItems;
 };
 
