@@ -17,7 +17,7 @@ async function prompt(question) {
 }
 
 function separateWords(str) {
-  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
+  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1)
   return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
@@ -44,22 +44,26 @@ do {
 
   switch (selection) {
     case 1:
-      console.log("\n=== KATEGORI MENU ===");
-      menuCategories.forEach((catObj, index) => {
-        const catName = Object.keys(catObj)[0];
-        console.log(`${index + 1}. ` + separateWords(catName));
-      });
+      let loopCat = true
+      do {
+        console.log("\n=== KATEGORI MENU ===");
+        menuCategories.forEach((catObj, index) => {
+          const catName = Object.keys(catObj)[0];
+          console.log(`${index + 1}. ` + separateWords(catName))
+        });
 
-      const catChoice = await prompt("Pilih kategori (nomor): ");
-      const selectedCatObj = menuCategories[catChoice - 1];
+        const catChoice = Number(await prompt("Pilih kategori (nomor): "));
+        const selectedCatObj = menuCategories[catChoice - 1];
 
-      if (selectedCatObj) {
-        const categoryName = Object.keys(selectedCatObj)[0];
-        const selectedItems = Object.values(selectedCatObj)[0];
-        await menuSelection(selectedItems, ask, categoryName);
-      } else {
-        console.log("Kategori tidak tersedia!");
-      }
+        if (selectedCatObj) {
+          const categoryName = Object.keys(selectedCatObj)[0];
+          const selectedItems = Object.values(selectedCatObj)[0];
+          loopCat = false;
+          await menuSelection(selectedItems, ask, categoryName);
+        } else {
+          console.log("Kategori tidak tersedia!");
+        }
+      } while (loopCat == true)
       break;
     case 2:
       await cart(prompt);
