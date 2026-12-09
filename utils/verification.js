@@ -1,27 +1,60 @@
 const verifyUserInput = {
-  menuItem: (input, menuLimit) => {
-    const inputCode = Number(input.trim());
-    if (input.trim() === "") {
+  menuOption: (input, min, max) => {
+    const trimmed = String(input).trim();
+    if (trimmed === "") return false;
+    const num = Number(trimmed);
+    if (Number.isNaN(num) || !Number.isInteger(num) || num < min || num > max) {
       return false;
-    } else if (typeof inputCode !== "number" || inputCode.isNaN()) {
-      return false;
-    } else if (inputCode <= 0 || inputCode > menuLimit) {
-      return false;
-    } else {
-      return inputCode;
     }
+    return num;
   },
-  quantiy: (input) => {
-    const inputCode = Number(input.trim());
-    if (input.trim() === "") {
+
+  menuItem: (input, menuLimit) => {
+    const trimmed = String(input).trim();
+    if (trimmed === "") return false;
+    const inputCode = Number(trimmed);
+    if (
+      Number.isNaN(inputCode) ||
+      !Number.isInteger(inputCode) ||
+      inputCode <= 0 ||
+      inputCode > menuLimit
+    ) {
       return false;
-    } else if (typeof inputCode !== "number" || inputCode.isNaN()) {
-      return false;
-    } else if (inputCode <= 0) {
-      return false;
-    } else {
-      return true;
     }
+    return inputCode - 1;
+  },
+
+  quantity: (input) => {
+    const trimmed = String(input).trim();
+    if (trimmed === "") return false;
+    const inputCode = Number(trimmed);
+    if (
+      Number.isNaN(inputCode) ||
+      !Number.isInteger(inputCode) ||
+      inputCode <= 0
+    ) {
+      return false;
+    }
+    return inputCode;
+  },
+
+  yesNo: (input) => {
+    const trimmed = String(input).trim().toLowerCase();
+    return trimmed === "y" || trimmed === "n";
+  },
+
+  nonEmptyText: (input) => {
+    return String(input).trim().length > 0;
+  },
+
+  payment: (input, grandTotal) => {
+    const trimmed = String(input).trim();
+    if (trimmed === "") return false;
+    const amount = Number(trimmed);
+    if (Number.isNaN(amount) || amount < grandTotal) {
+      return false;
+    }
+    return amount;
   },
 };
 
