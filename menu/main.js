@@ -2,8 +2,8 @@ import verifyUserInput from "../utils/verification.js";
 import { cartItems, menuCategories } from "../data/items.js";
 
 function separateCamelCase(str) {
-    let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
-    return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
+  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
+  return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
 }
 
 const addToCart = (obj, quantity) => {
@@ -15,12 +15,33 @@ const addToCart = (obj, quantity) => {
   }
 };
 
+function priceFormat(num, thousandsSeparator = '.') {
+    num = parseFloat(num);
+    
+    if (isNaN(num)) {
+        return '0';
+    }
+    
+    let parts = num.toFixed(2).split('.');
+    let integer = parts[0];
+    
+    let formatted = integer.replace(/\B(?=(\d{3})+(?!\d))/g, thousandsSeparator);
+    
+    return formatted;
+}
+
 const showMenu = (data) => {
   const category = Object.keys(data);
   const items = Object.values(data)[0];
-  console.log("=============== " + separateCamelCase(category.toString()) + " ===============\n");
+  console.log(
+    "=============== " +
+      separateCamelCase(category.toString()) +
+      " ===============\n",
+  );
   items.forEach((item, index) => {
-    console.log(index + 1 + ". " + item.name + " : " + item.price);
+    console.log(
+      index + 1 + ". " + item.name + " : Rp." + (priceFormat(item.price)),
+    );
   });
   console.log("\n=============================================");
   console.log("Ketik 'keluar' untuk kembali ke main menu\n");
