@@ -11,7 +11,11 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    cartItems.push({ ...obj, quantity });
+    let newObj = {}
+    newObj.menu = obj
+    newObj.jumlah = quantity
+    newObj.subtotal = obj.price * quantity
+    cartItems.push(newObj);
   }
 };
 
@@ -80,7 +84,7 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
           if (cont.toLowerCase() === "tidak" || cont.toLowerCase() === "t") {
             open = false;
           }
-        } else {
+        } else{
           console.log("Jumlah tidak valid");
         }
       } else {

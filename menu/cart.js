@@ -1,4 +1,3 @@
-import { cartItems } from "../data/items.js";
 import { addHistory } from "./history.js";
 import { menuSelection } from "./main.js";
 import verifyUserInput from "../utils/verification.js";
