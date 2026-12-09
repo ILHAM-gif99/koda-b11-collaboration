@@ -1,6 +1,11 @@
 import verifyUserInput from "../utils/verification.js";
 import { cartItems, menuCategories } from "../data/items.js";
 
+function separateCamelCase(str) {
+    let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
+    return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
+}
+
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.name === obj.name);
   if (exist) {
@@ -12,8 +17,8 @@ const addToCart = (obj, quantity) => {
 
 const showMenu = (data) => {
   const category = Object.keys(data);
-  const items = Object.values(data);
-  console.log("=============== " + category + " ===============\n");
+  const items = Object.values(data)[0];
+  console.log("=============== " + separateCamelCase(category.toString()) + " ===============\n");
   items.forEach((item, index) => {
     console.log(index + 1 + ". " + item.name + " : " + item.price);
   });
@@ -21,18 +26,13 @@ const showMenu = (data) => {
   console.log("Ketik 'keluar' untuk kembali ke main menu\n");
 };
 
-//showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
-const menuSelection = async (data, userAnswer) => {
+export const menuSelection = async (data, userAnswer) => {
   let show = true;
 
   while (show) {
     showMenu(data);
-    console.log(
-      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`,
-    );
-    let answer = (await userAnswer("Pilih menu pilihan anda : "))
-      .trim()
-      .toLowerCase();
+
+    let answer = await userAnswer("Pilih menu pilihan anda : ");
 
     if (answer == "keluar") {
       open = false;
@@ -79,28 +79,34 @@ export async function orderMenu(userAnswer) {
   console.log("  ====================== ");
   console.log();
 
-  const question1 = await userAnswer("Pilih kategory: ");
+  const question1 = await userAnswer("Pilih kategori: ");
 
   switch (question1) {
-    case "1":
-      menuSelection(menuCategories[0], userAnswer);
-    case "2":
-      menuSelection(menuCategories[1], userAnswer);
-    case "3":
-      menuSelection(menuCategories[2], userAnswer);
-    case "4":
-      menuSelection(menuCategories[3], userAnswer);
-    case "5":
-      menuSelection(menuCategories[4], userAnswer);
-    case "6":
-      menuSelection(menuCategories[5], userAnswer);
-    case "7":
-      menuSelection(menuCategories[6], userAnswer);
-    case "8":
-      menuSelection(menuCategories[7], userAnswer);
-    case "0":
+    case 1:
+      await menuSelection(menuCategories[0], userAnswer);
       break;
+    case 2:
+      await menuSelection(menuCategories[1], userAnswer);
+      break;
+    case 3:
+      await menuSelection(menuCategories[2], userAnswer);
+      break;
+    case 4:
+      await menuSelection(menuCategories[3], userAnswer);
+      break;
+    case 5:
+      await menuSelection(menuCategories[4], userAnswer);
+      break;
+    case 6:
+      await menuSelection(menuCategories[5], userAnswer);
+      break;
+    case 7:
+      await menuSelection(menuCategories[6], userAnswer);
+      break;
+    case 8:
+      await menuSelection(menuCategories[7], userAnswer);
+      break;
+    case 0:
+      return;
   }
 }
-
-export { menuSelection };
