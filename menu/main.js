@@ -11,7 +11,11 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    cartItems.push({ ...obj, quantity });
+    cartItems.push({
+      name: obj.name,
+      price: obj.price,
+      quantity,
+    });
   }
 };
 
@@ -44,33 +48,57 @@ const showMenu = (data) => {
     );
   });
   console.log("\n=============================================");
+  console.log("Ketik 'next' / '>' untuk lanjut, 'prev' / '<' untuk sebelumnya");
   console.log("Ketik 'keluar' untuk kembali ke main menu\n");
 };
 
-export const menuSelection = async (data, userAnswer) => {
+const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
+  if (!Array.isArray(data) || data.length === 0) {
+    console.log("Data menu tidak tersedia.");
+    return cartItems;
+  }
   let show = true;
+  let str = 0;
+  let stp = 10;
 
   while (show) {
-    showMenu(data);
+    showMenu(data, str, stp, categoryName);
+    console.log(
+      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`
+    );
 
-    let answer = await userAnswer("Pilih menu pilihan anda : ");
+    const rawAnswer = await userAnswer("Pilih menu pilihan anda : ");
+    const answer = String(rawAnswer).trim().toLowerCase();
 
-    if (answer == "keluar") {
-      open = false;
+    if (answer === "keluar") {
+      show = false;
+    } else if (answer === "next" || answer === ">") {
+      if (stp < data.length) {
+        str += 10;
+        stp += 10;
+      }
+    } else if (answer === "prev" || answer === "<") {
+      if (str >= 10) {
+        str -= 10;
+        stp -= 10;
+      }
     } else {
-      const itemSelect = data[verifyUserInput.menuItem(answer, data.length)];
+      const idx = verifyUserInput.menuItem(answer, data.length);
+      const itemSelect = typeof idx === "number" ? data[idx] : undefined;
+
       if (itemSelect) {
-        const quan = parseInt(await userAnswer("Masukan jumlah item : "));
-        if (verifyUserInput.quantiy(quan)) {
+        const quan = Number(await userAnswer("Masukan jumlah item : "));
+        if (verifyUserInput.quantity(quan)) {
           addToCart(itemSelect, quan);
           console.log("Berhasil ditambahkan ke Keranjang");
-          const cont = (
-            await userAnswer("Apakah ingin lanjut berbelanja ? (ya/tidak) : ")
-          )
-            .trim()
-            .toLowerCase();
+
+          const contRaw = await userAnswer(
+            "Apakah ingin lanjut berbelanja ? (ya/tidak) : "
+          );
+          const cont = String(contRaw).trim().toLowerCase();
+
           if (cont === "tidak" || cont === "t") {
-            open = false;
+            show = false;
           }
         } else {
           console.log("Jumlah tidak valid");
@@ -79,55 +107,9 @@ export const menuSelection = async (data, userAnswer) => {
         console.log("Pilihan tidak ada!!");
       }
     }
-    console.clear();
   }
+
   return cartItems;
 };
 
-export async function orderMenu(userAnswer) {
-  console.log("  ====================== ");
-  console.log(" |         MENU         │");
-  console.log(" |======================|");
-  console.log(" │   1. Sarapan Pagi    │");
-  console.log(" │   2. Daging Sapi     │");
-  console.log(" │   3. Ayam            │");
-  console.log(" │   4. Ikan            │");
-  console.log(" │   5. Minuman         │");
-  console.log(" │   6. Makanan Penutup │");
-  console.log(" │   7. Happy Meal      │");
-  console.log(" │   8. Camilan         │");
-  console.log(" │   0. Keluar          │");
-  console.log("  ====================== ");
-  console.log();
-
-  const question1 = await userAnswer("Pilih kategori: ");
-
-  switch (question1) {
-    case 1:
-      await menuSelection(menuCategories[0], userAnswer);
-      break;
-    case 2:
-      await menuSelection(menuCategories[1], userAnswer);
-      break;
-    case 3:
-      await menuSelection(menuCategories[2], userAnswer);
-      break;
-    case 4:
-      await menuSelection(menuCategories[3], userAnswer);
-      break;
-    case 5:
-      await menuSelection(menuCategories[4], userAnswer);
-      break;
-    case 6:
-      await menuSelection(menuCategories[5], userAnswer);
-      break;
-    case 7:
-      await menuSelection(menuCategories[6], userAnswer);
-      break;
-    case 8:
-      await menuSelection(menuCategories[7], userAnswer);
-      break;
-    case 0:
-      return;
-  }
-}
+export { menuSelection };
