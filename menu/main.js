@@ -11,40 +11,25 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    let newObj = {}
-    newObj.menu = obj
-    newObj.jumlah = quantity
-    newObj.subtotal = obj.price * quantity
+    let newObj = {};
+    newObj.menu = obj;
+    newObj.jumlah = quantity;
+    newObj.subtotal = obj.price * quantity;
     cartItems.push(newObj);
   }
 };
 
-function priceFormat(num, thousandsSeparator = '.') {
-    num = parseFloat(num);
-    
-    if (isNaN(num)) {
-        return '0';
-    }
-    
-    let parts = num.toFixed(2).split('.');
-    let integer = parts[0];
-    
-    let formatted = integer.replace(/\B(?=(\d{3})+(?!\d))/g, thousandsSeparator);
-    
-    return formatted;
-}
-
-const showMenu = (data) => {
-  const category = Object.keys(data);
-  const items = Object.values(data)[0];
-  console.log(
-    "=============== " +
-      separateCamelCase(category.toString()) +
-      " ===============\n",
-  );
-  items.forEach((item, index) => {
+const showMenu = (
+  items,
+  startIdx = 0,
+  stopIdx = items.length,
+  categoryName = "MENU",
+) => {
+  const visibleItems = items.slice(startIdx, stopIdx);
+  console.log(`\n=============== ${categoryName} ===============\n`);
+  visibleItems.forEach((item, idx) => {
     console.log(
-      index + 1 + ". " + item.name + " : Rp." + (priceFormat(item.price)),
+      `${startIdx + idx + 1}. ${item.name} : Rp${item.price.toLocaleString("id-ID")}`,
     );
   });
   console.log("\n=============================================");
@@ -62,7 +47,7 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
   while (show) {
     showMenu(data, str, stp, categoryName);
     console.log(
-      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`
+      `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`,
     );
 
     if (answer.toLowerCase() == "keluar") {
@@ -84,7 +69,7 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
           if (cont.toLowerCase() === "tidak" || cont.toLowerCase() === "t") {
             open = false;
           }
-        } else{
+        } else {
           console.log("Jumlah tidak valid");
         }
       } else {
