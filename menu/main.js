@@ -45,12 +45,16 @@ const menuSelection = async (data, userAnswer, categoryName = "MENU") => {
   let show = true;
 
   while (show) {
+    let str = 0;
+    let stp = 0;
     showMenu(data, str, stp, categoryName);
     console.log(
       `[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`,
     );
 
-    if (answer.toLowerCase() == "keluar") {
+    const catChoice = await userAnswer("Pilih kategori (nomor): ");
+
+    if (catChoice.toLowerCase() == "keluar") {
       open = false;
     } else {
       const idx = verifyUserInput.menuItem(answer, data.length);
