@@ -40,7 +40,7 @@ do {
   console.log(" └──────────────────────┘");
 
   const answer = await prompt("Choose option: ");
-  const selection = verifyUserInput.menuItem(answer, 1, 4);
+  const selection = verifyUserInput.menuItem(answer, 4);
 
   switch (selection) {
     case 1:
