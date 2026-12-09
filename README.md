@@ -73,7 +73,7 @@ toCart@{ shape: diam, label: selected == 2 }
 toHistory@{ shape: diam, label: selected == 3 }
 toExit@{ shape: diam, label: selected == 4 }
 main@{ label: function at **menu/main.js** }
-order@{ label: function at **menu/order.js** }
+order@{ label: function to order }
 cart@{ label: function at **menu/cart.js** }
 history@{ label: function at **menu/history.js** }
 exit@{ label: function at **utils/exit.js** }
@@ -110,6 +110,6 @@ inputAmount ---> isRealAmount
 isRealAmount -- true  --> cart
 isRealAmount -- false  --> inputAmount
 
-cart ---> inputCheckout ---> history
+cart ---> inputCheckout ---> history ---> toMainMenu
 
 ```
