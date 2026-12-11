@@ -22,12 +22,12 @@ export default function displayHistory() {
             .join(", ");
 
         console.log("\n================================");
-        console.log("Pesanan       : " + (i + 1));
-        console.log("No. Pesanan   : " + order.orderNo);
-        console.log("Customer      : " + order.customer);
-        console.log("Waktu         : " + order.time);
-        console.log("Item          : " + items);
-        console.log("Total Bayar   : Rp" + order.total.toLocaleString("id-ID"));
+        console.log(`Pesanan       : ${  i + 1}`);
+        console.log(`No. Pesanan   : ${  order.orderNo}`);
+        console.log(`Customer      : ${  order.customer}`);
+        console.log(`Waktu         : ${  order.time}`);
+        console.log(`Item          : ${  items}`);
+        console.log(`Total Bayar   : Rp${  order.total.toLocaleString("id-ID")}`);
         console.log("================================");
     });
 }

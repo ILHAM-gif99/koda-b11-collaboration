@@ -69,7 +69,7 @@ async function afterCart(prompt) {
 }
 
 function formatRupiah(num) {
-  return "Rp. " + num.toLocaleString("id-ID");
+  return `Rp. ${  num.toLocaleString("id-ID")}`;
 }
 
 async function checkOut(prompt) {
@@ -128,7 +128,7 @@ async function checkOut(prompt) {
   const change = pay - grandTotal;
   const trx = {
     orderNo: Math.floor(100 + Math.random() * 900),
-    code: "MCD-" + Date.now().toString().slice(-6),
+    code: `MCD-${  Date.now().toString().slice(-6)}`,
     time: new Date().toLocaleString("id-ID"),
     customer: nameCst,
     items: cartItems.map(({ menu, jumlah }) => ({
@@ -137,10 +137,10 @@ async function checkOut(prompt) {
       amount: jumlah,
     })),
     subtotal: subTotalOrder,
-    tax: tax,
+    tax,
     total: grandTotal,
-    pay: pay,
-    change: change,
+    pay,
+    change,
   };
 
   showReceipt(trx);
