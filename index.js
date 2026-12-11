@@ -1,10 +1,10 @@
 import readline from "node:readline/promises";
 import verifyUserInput from "./utils/verification.js";
 import displayHistory from "./menu/history.js";
-import exitMenu from "./utils/exit.js";
 import cart from "./menu/cart.js";
-import { menuCategories, cartItems, historyOrder } from "./data/items.js";
-import { menuSelection } from "./menu/main.js";
+import { menuCategories, cartItems } from "./data/items.js";
+import exitMenu from "./utils/exit.js";
+import { categories } from "./menu/main.js";
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -13,10 +13,10 @@ export const rl = readline.createInterface({
 
 async function prompt(question) {
   const res = await rl.question(question);
-  return parseInt(res.trim());
+  return res.trim();
 }
 
-function separateWords(str) {
+export function separateWords(str) {
   let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1)
   return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
@@ -30,41 +30,24 @@ let start = true;
 
 do {
   console.log("");
-  console.log(" ┌──────────────────────┐");
-  console.log(" │         McD          │");
-  console.log(" ├──────────────────────┤");
+  console.log("  ====================== ");
+  console.log(" |         McD          │");
+  console.log(" |======================|");
   console.log(" │  1. Menu List        │");
   console.log(" │  2. Shopping Cart    │");
   console.log(" │  3. Order History    │");
   console.log(" │  4. Exit             │");
-  console.log(" └──────────────────────┘");
+  console.log("  ====================== ");
 
   const answer = await prompt("Choose option: ");
-  const selection = verifyUserInput.menuItem(answer, 4);
+  const selection = verifyUserInput.menuOption(answer, 1, 4);
 
   switch (selection) {
     case 1:
-      let loopCat = true
-      do {
-        console.log("\n=== KATEGORI MENU ===");
-        menuCategories.forEach((catObj, index) => {
-          const catName = Object.keys(catObj)[0];
-          console.log(`${index + 1}. ` + separateWords(catName))
-        });
-
-        const catChoice = Number(await prompt("Pilih kategori (nomor): "));
-        const selectedCatObj = menuCategories[catChoice - 1];
-
-        if (selectedCatObj) {
-          loopCat = false;
-          await menuSelection(selectedCatObj, ask);
-        } else {
-          console.log("Kategori tidak tersedia!");
-        }
-      } while (loopCat == true)
+      await categories(menuCategories,prompt,ask);
       break;
     case 2:
-      await cart(cartItems, prompt);
+      await cart(prompt);
       break;
     case 3:
       displayHistory();

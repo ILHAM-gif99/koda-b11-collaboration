@@ -9,12 +9,10 @@ const verifyUserInput = {
     return num;
   },
   menuItem: (input, menuLimit) => {
-    const inputCode = Number(input);
+    const inputCode = input;
     if (inputCode === "") {
       return false;
-    } else if (inputCode === "") {
-      return false;
-    } else if (inputCode <= 0 || inputCode > menuLimit) {
+    } else if (Number(inputCode) <= 0 || Number(inputCode) > menuLimit) {
       return false;
     } else {
       return inputCode;
@@ -25,7 +23,7 @@ const verifyUserInput = {
     while(verify){
       const input = await userAnswer("Masukan jumlah item : ");
       const inputCode = Number(input);
-      if (input=== "" || typeof inputCode !== "number"||inputCode <= 0) {
+      if (input=== "" || typeof inputCode !== "number"||inputCode <= 0||inputCode%1 !== 0) {
         console.log("Inputan Salah!!")
       } else {
         verify = false
