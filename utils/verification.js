@@ -1,7 +1,7 @@
 const verifyUserInput = {
   menuOption: (input, min, max) => {
     const trimmed = String(input).trim();
-    if (trimmed === "") return false;
+    if (trimmed === "") {return false;}
     const num = Number(trimmed);
     if (Number.isNaN(num) || !Number.isInteger(num) || num < min || num > max) {
       return false;
@@ -50,7 +50,7 @@ const verifyUserInput = {
 
   payment: (input, grandTotal) => {
     const trimmed = String(input).trim();
-    if (trimmed === "") return false;
+    if (trimmed === "") {return false;}
     const amount = Number(trimmed);
     if (Number.isNaN(amount) || amount < grandTotal) {
       return false;
