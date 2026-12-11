@@ -1,16 +1,10 @@
 import readline from "node:readline/promises";
 import verifyUserInput from "./utils/verification.js";
-import exit from "./utils/exit.js";
-import history from "./menu/history.js";
+import displayHistory from "./menu/history.js";
+import exitMenu from "./utils/exit.js";
 import cart from "./menu/cart.js";
-<<<<<<< HEAD
 import { menuCategories, cartItems, historyOrder } from "./data/items.js";
 import { menuSelection } from "./menu/main.js";
-=======
-import { menuCategories, cartItems } from "./data/items.js";
-import exitMenu from "./utils/exit.js";
-import { orderMenu } from "./menu/main.js";
->>>>>>> origin/main
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -22,6 +16,11 @@ async function prompt(question) {
   return parseInt(res.trim());
 }
 
+function separateWords(str) {
+  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1)
+  return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+
 async function ask(question) {
   const res = await rl.question(question);
   return res.trim();
@@ -31,56 +30,48 @@ let start = true;
 
 do {
   console.log("");
-  console.log("  ====================== ");
-  console.log(" |         McD          │");
-  console.log(" |======================|");
+  console.log(" ┌──────────────────────┐");
+  console.log(" │         McD          │");
+  console.log(" ├──────────────────────┤");
   console.log(" │  1. Menu List        │");
   console.log(" │  2. Shopping Cart    │");
   console.log(" │  3. Order History    │");
   console.log(" │  4. Exit             │");
-  console.log("  ====================== ");
+  console.log(" └──────────────────────┘");
 
-  let selection = await prompt("Choose option: ");
+  const answer = await prompt("Choose option: ");
+  const selection = verifyUserInput.menuItem(answer, 4);
 
   switch (selection) {
-<<<<<<< HEAD
-    case 1: {
-      console.log("\n=== KATEGORI MENU ===");
-      menuCategories.forEach((catObj, index) => {
-        const catName = Object.keys(catObj)[0];
-        console.log(`${index + 1}. ${catName}`);
-      });
-
-      const catChoice = await prompt("Pilih kategori (nomor): ");
-      const selectedCatObj = menuCategories[catChoice - 1];
-
-      if (selectedCatObj) {
-        const categoryName = Object.keys(selectedCatObj)[0];
-        const selectedItems = Object.values(selectedCatObj)[0];
-        await menuSelection(selectedItems, ask, categoryName);
-      } else {
-        console.log("Kategori tidak tersedia!");
-      }
-=======
     case 1:
-      await orderMenu(prompt);
->>>>>>> origin/main
+      let loopCat = true
+      do {
+        console.log("\n=== KATEGORI MENU ===");
+        menuCategories.forEach((catObj, index) => {
+          const catName = Object.keys(catObj)[0];
+          console.log(`${index + 1}. ` + separateWords(catName))
+        });
+
+        const catChoice = Number(await prompt("Pilih kategori (nomor): "));
+        const selectedCatObj = menuCategories[catChoice - 1];
+
+        if (selectedCatObj) {
+          loopCat = false;
+          await menuSelection(selectedCatObj, ask);
+        } else {
+          console.log("Kategori tidak tersedia!");
+        }
+      } while (loopCat == true)
       break;
-    }
-    case 2: {
-      const result = await cart(cartItems, prompt, rl);
-      if (result === "exit") {
-        start = false;
-        exit(rl);
-      }
+    case 2:
+      await cart(cartItems, prompt);
       break;
-    }
     case 3:
-      history();
+      displayHistory();
       break;
     case 4:
-      exit(rl);
       start = false;
+      exitMenu();
       break;
     default:
       console.log("Option is not available!");

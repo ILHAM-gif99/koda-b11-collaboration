@@ -1,19 +1,18 @@
-import { cartItems } from "../data/items.js";
-import { addHistory } from "./history.js";
-import { menuSelection } from "./main.js";
+import  {addHistory}  from "./history.js";
+import  {menuSelection}  from "./main.js";
 import verifyUserInput from "../utils/verification.js";
 
-export default async function cart(prompt) {
-  console.log("\n=========== CART ==========");
+export default async function cart(cartItems, prompt) {
+  console.log("\n─────────── CART ───────────");
 
   if (cartItems.length === 0) {
-    console.log("  ==== CART IS EMPTY === \n");
-    console.log("  ====================== ");
-    console.log(" |         MENU         │");
-    console.log(" |======================|");
+    console.log("  ─── CART IS EMPTY ──── \n");
+    console.log(" ┌──────────────────────┐");
+    console.log(" │         MENU         │");
+    console.log(" ├──────────────────────┤");
     console.log(" │  1. Dashboard        │");
     console.log(" │  2. Order            │");
-    console.log("  ====================== ");
+    console.log(" └──────────────────────┘");
 
     const answer = await prompt("Choose option: ");
     const selection = verifyUserInput.menuOption(answer, 1, 2);
@@ -42,13 +41,13 @@ export default async function cart(prompt) {
 }
 
 async function afterCart(prompt) {
-  console.log("  ====================== ");
-  console.log(" |         MENU         │");
-  console.log(" |======================|");
+  console.log(" ┌──────────────────────┐");
+  console.log(" │         MENU         │");
+  console.log(" ├──────────────────────┤");
   console.log(" │  1. Dashboard        │");
   console.log(" │  2. Order again      │");
   console.log(" │  3. Checkout         │");
-  console.log("  ====================== ");
+  console.log(" └──────────────────────┘");
 
   const answer = await prompt("Pilihan kamu: ");
   const choice = verifyUserInput.menuOption(answer, 1, 3);
@@ -74,7 +73,7 @@ function formatRupiah(num) {
 }
 
 async function checkOut(prompt) {
-  console.log("\n========= CHECKOUT =========");
+  console.log("\n───────── CHECKOUT ─────────");
 
   const rateTax = 0.1;
   const subTotalOrder = cartItems.reduce(

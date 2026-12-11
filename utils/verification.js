@@ -8,36 +8,39 @@ const verifyUserInput = {
     }
     return num;
   },
-
   menuItem: (input, menuLimit) => {
-    const trimmed = String(input).trim();
-    if (trimmed === "") return false;
-    const inputCode = Number(trimmed);
-    if (
-      Number.isNaN(inputCode) ||
-      !Number.isInteger(inputCode) ||
-      inputCode <= 0 ||
-      inputCode > menuLimit
-    ) {
+    const inputCode = Number(input);
+    if (inputCode === "") {
       return false;
+    } else if (inputCode === "") {
+      return false;
+    } else if (inputCode <= 0 || inputCode > menuLimit) {
+      return false;
+    } else {
+      return inputCode;
     }
-    return inputCode - 1;
+  },
+  quantiy: async (userAnswer) => {
+    let verify = true
+    while(verify){
+      const input = await userAnswer("Masukan jumlah item : ");
+      const inputCode = Number(input);
+      if (input=== "" || typeof inputCode !== "number"||inputCode <= 0) {
+        console.log("Inputan Salah!!")
+      } else {
+        verify = false
+        return inputCode;
+      }
+    }
   },
 
-  quantity: (input) => {
-    const trimmed = String(input).trim();
-    if (trimmed === "") return false;
-    const inputCode = Number(trimmed);
-    if (
-      Number.isNaN(inputCode) ||
-      !Number.isInteger(inputCode) ||
-      inputCode <= 0
-    ) {
+  out : (input)=>{
+    if(input.trim().toLowerCase() === "keluar"){
       return false;
+    }else{
+      return true;
     }
-    return inputCode;
   },
-
   yesNo: (input) => {
     const trimmed = String(input).trim().toLowerCase();
     return trimmed === "y" || trimmed === "n";
