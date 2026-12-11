@@ -8,7 +8,7 @@ const addToCart = (obj, quantity) => {
     exist.menu.jumlah += quantity;
     exist.subtotal += quantity * exist.menu.price
   } else {
-    let newObj = {}
+    const newObj = {}
     newObj.menu = obj
     newObj.jumlah = quantity
     newObj.subtotal = obj.price * quantity
@@ -20,9 +20,9 @@ const showMenu = (data) => {
   const [categoryName] = Object.keys(data);
   const [items] = Object.values(data);
   
-  console.log("=============== " + categoryName + " ===============\n");
+  console.log(`=============== ${  categoryName  } ===============\n`);
   items.forEach((item, index) => {
-    console.log(index + 1 + ". " + item.name + " : " + item.price);
+    console.log(`${index + 1  }. ${  item.name  } : ${  item.price}`);
   });
   console.log("\n=============================================");
   console.log("Ketik 'keluar' untuk kembali ke main menu\n");
@@ -34,14 +34,14 @@ const menuSelection = async (data, userAnswer) => {
 
   while (show) {
     showMenu(data);
-    let [item]=Object.values(data)
-    let answer = await userAnswer("Pilih menu pilihan anda : ")
+    const [item]=Object.values(data)
+    const answer = await userAnswer("Pilih menu pilihan anda : ")
     if (answer == "keluar") {
       show = false;
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, data.length)-1];
       if (itemSelect) {
-        let quan = await verifyUserInput.quantiy(userAnswer)
+        const quan = await verifyUserInput.quantiy(userAnswer)
         if (quan) {
           addToCart(itemSelect, quan);
           console.log("Berhasil ditambahkan ke Keranjang");
@@ -70,7 +70,7 @@ do {
   console.log("\n=== KATEGORI MENU ===");
     menuCategories.forEach((catObj, index) => {
     const catName = Object.keys(catObj)[0];
-    console.log(`${index+1}. ` + separateWords(catName))
+    console.log(`${index+1}. ${  separateWords(catName)}`)
   });
 
   const catChoice = Number(await prompt("Pilih kategori (nomor): "));

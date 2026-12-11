@@ -17,7 +17,7 @@ async function prompt(question) {
 }
 
 export function separateWords(str) {
-  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1)
+  const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1)
   return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
