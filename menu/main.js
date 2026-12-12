@@ -1,11 +1,12 @@
 import verifyUserInput from "../utils/verification.js";
 import { cartItems } from "../data/items.js";
-import { menuCategories } from "../data/items.js";
+// import { menuCategories } from "../data/items.js";
 
 const addToCart = (obj, quantity) => {
-  const exist = cartItems.find((item) => item.name === obj.name);
+  const exist = cartItems.find((item) => item.menu.name === obj.name);
   if (exist) {
-    exist.quantity += quantity;
+    const idxCart = cartItems.findIndex((item) => item.menu.name === obj.name);
+    cartItems[idxCart].jumlah += quantity;
   } else {
     const newObj = {};
     newObj.menu = obj;
@@ -41,7 +42,6 @@ const menuSelection = async (data, userAnswer) => {
       show = false;
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
-
       if (itemSelect) {
         const quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {
@@ -73,8 +73,8 @@ const categories = async (data, userAnswer) => {
     console.log("  ====================== ");
     console.log(" |         MENU         │");
     console.log(" |======================|");
-    data.forEach((data, index) => {
-      const [category] = Object.keys(data);
+    data.forEach((menuData, index) => {
+      const [category] = Object.keys(menuData);
       console.log(`${index + 1}. ${category}`);
     });
     console.log(" │   0. Keluar          │");
