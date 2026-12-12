@@ -18,11 +18,6 @@ function formatRupiah(num, { withDecimal = false } = {}) {
 }
 
 function separateCamelCase(str) {
-    let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
-    return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
-}
-
-function separateCamelCase(str) {
   let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
   return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
 }
