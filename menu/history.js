@@ -26,15 +26,15 @@ export default function displayHistory() {
             .join(", ");
 
         console.log("\n================================");
-        console.log(`Order            : ${ i + 1}`);
-        console.log(`Order Number     : ${ order.orderNo}`);
-        console.log(`Customer         : ${ order.customer}`);
-        console.log(`Time             : ${ order.time}`);
-        console.log(`Items            : ${ items}`);
-        console.log(`Tax(10%)         : ${ formatRupiah(order.tax)}`);
-        console.log(`Total to Pay     : ${ formatRupiah(order.total)}`);
-        console.log(`Cash             : ${ formatRupiah(order.pay)}`)
-        console.log(`Change           : ${ formatRupiah(order.change)}`);
+        console.log(`Order            : ${i + 1}`);
+        console.log(`Order Number     : ${order.orderNo}`);
+        console.log(`Customer         : ${order.customer}`);
+        console.log(`Time             : ${order.time}`);
+        console.log(`Items            : ${items}`);
+        console.log(`Tax(10%)         : ${formatRupiah(order.tax)}`);
+        console.log(`Total to Pay     : ${formatRupiah(order.total)}`);
+        console.log(`Cash             : ${formatRupiah(order.pay)}`)
+        console.log(`Change           : ${formatRupiah(order.change)}`);
         console.log("================================");
     });
 }

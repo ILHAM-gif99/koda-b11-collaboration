@@ -4,6 +4,7 @@ import { cartItems } from "../data/items.js";
 import verifyUserInput from "../utils/verification.js";
 import { menuCategories } from "../data/items.js";
 import { formatRupiah } from "../utils/currency.js";
+import { formatRupiah } from "../utils/currency.js";
 
 export default async function cart(prompt) {
   console.log("\n─────────── CART ───────────");
@@ -93,7 +94,7 @@ async function checkOut(prompt) {
 
   cartItems.forEach(({ menu, jumlah, subtotal }, index) => {
     console.log(
-      `${index + 1}. ${menu.name} (${jumlah} x ${menu.price}) = ${formatRupiah(subtotal)}`,
+      `${index + 1}. ${menu.name} (${jumlah} x ${formatRupiah(menu.price)}) = ${formatRupiah(subtotal)}`,
     );
   });
   console.log("-------------------------------");
