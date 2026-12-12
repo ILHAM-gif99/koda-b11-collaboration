@@ -1,5 +1,5 @@
-import { addHistory } from "./history.js";
-import { categories } from "./main.js";
+import  {addHistory}  from "./history.js";
+import  {categories}  from "./main.js";
 import { cartItems } from "../data/items.js";
 import verifyUserInput from "../utils/verification.js";
 import { menuCategories } from "../data/items.js";
@@ -22,26 +22,23 @@ export default async function cart(prompt) {
     if (selection === 1) {
       return;
     } else if (selection === 2) {
-      await categories(menuCategories, prompt);
+      await categories(menuCategories,prompt);
       return;
     } else {
       console.log("No option. Enter a valid choice!");
       await cart(prompt);
       return;
     }
-  } else {
+  } else {  
     cartItems.forEach(({ menu, jumlah, subtotal }) => {
-      console.log(`Nama     : ${menu.name}`);
-      console.log(`Price    : ${formatRupiah(menu.price)}`);
-      console.log(`Quantity : ${jumlah}`);
-      console.log(`Subtotal : ${formatRupiah(subtotal)}`);
-      console.log("----------------------");
-    });
-    const total = cartItems.reduce((total, item) => {
-      return total + item.subtotal;
-    }, 0);
-    console.log(`Total: ${formatRupiah(total)}`);
-  }
+    console.log(`Nama     : ${menu.name}`);
+    console.log(`Price    : ${formatRupiah(menu.price)}`);
+    console.log(`Quantity : ${jumlah}`);
+    console.log(`Subtotal : ${formatRupiah(subtotal)}`);
+    console.log("----------------------");
+  });}
+
+
   await afterCart(prompt);
 }
 
@@ -60,7 +57,7 @@ async function afterCart(prompt) {
   if (choice === 1) {
     return;
   } else if (choice === 2) {
-    await menuSelection(menuCategories, prompt);
+    await categories(menuCategories,prompt);
     return;
   } else if (choice === 3) {
     await checkOut(prompt);
