@@ -25,9 +25,8 @@ function separateCamelCase(str) {
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.menu.name === obj.name);
   if (exist) {
-    //   const idxCart = cartItems.findIndex((item) => item.menu.name === obj.name);
-    //   cartItems[idxCart].jumlah += quantity;
-    console.log(exist);
+    const idxCart = cartItems.findIndex((item) => item.menu.name === obj.name);
+    cartItems[idxCart].jumlah += quantity;
   } else {
     const newObj = {};
     newObj.menu = obj;
