@@ -1,7 +1,9 @@
 const verifyUserInput = {
   menuOption: (input, min, max) => {
     const trimmed = String(input).trim();
-    if (trimmed === "") return false;
+    if (trimmed === "") {
+      return false;
+    }
     const num = Number(trimmed);
     if (Number.isNaN(num) || !Number.isInteger(num) || num < min || num > max) {
       return false;
@@ -9,12 +11,10 @@ const verifyUserInput = {
     return num;
   },
   menuItem: (input, menuLimit) => {
-    const inputCode = Number(input);
+    const inputCode = input;
     if (inputCode === "") {
       return false;
-    } else if (inputCode === "") {
-      return false;
-    } else if (inputCode <= 0 || inputCode > menuLimit) {
+    } else if (Number(inputCode) <= 0 || Number(inputCode) > menuLimit) {
       return false;
     } else {
       return inputCode;
@@ -25,7 +25,12 @@ const verifyUserInput = {
     while (verify) {
       const input = await userAnswer("Masukan jumlah item : ");
       const inputCode = Number(input);
-      if (input === "" || typeof inputCode !== "number" || inputCode <= 0) {
+      if (
+        input === "" ||
+        typeof inputCode !== "number" ||
+        inputCode <= 0 ||
+        inputCode % 1 !== 0
+      ) {
         console.log("Inputan Salah!!");
       } else {
         verify = false;
@@ -52,7 +57,9 @@ const verifyUserInput = {
 
   payment: (input, grandTotal) => {
     const trimmed = String(input).trim();
-    if (trimmed === "") return false;
+    if (trimmed === "") {
+      return false;
+    }
     const amount = Number(trimmed);
     if (Number.isNaN(amount) || amount < grandTotal) {
       return false;

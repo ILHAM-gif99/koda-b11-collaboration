@@ -1,8 +1,10 @@
 import { addHistory } from "./history.js";
-import { menuSelection } from "./main.js";
+import { categories } from "./main.js";
+import { cartItems } from "../data/items.js";
 import verifyUserInput from "../utils/verification.js";
+import { menuCategories } from "../data/items.js";
 
-export default async function cart(cartItems, prompt) {
+export default async function cart(prompt) {
   console.log("\n─────────── CART ───────────");
 
   if (cartItems.length === 0) {
@@ -20,34 +22,26 @@ export default async function cart(cartItems, prompt) {
     if (selection === 1) {
       return;
     } else if (selection === 2) {
-      await menuSelection(prompt);
+      await categories(menuCategories, prompt);
       return;
     } else {
       console.log("No option. Enter a valid choice!");
       await cart(prompt);
       return;
     }
+  } else {
+    cartItems.forEach(({ menu, jumlah, subtotal }) => {
+      console.log(`Nama     : ${menu.name}`);
+      console.log(`Price    : ${formatRupiah(menu.price)}`);
+      console.log(`Quantity : ${jumlah}`);
+      console.log(`Subtotal : ${formatRupiah(subtotal)}`);
+      console.log("----------------------");
+    });
+    const total = cartItems.reduce((total, item) => {
+      return total + item.subtotal;
+    }, 0);
+    console.log(`Total: ${formatRupiah(total)}`);
   }
-
-  // cartItems.forEach(({ menu, jumlah, subtotal }) => {
-  //   console.log(`Nama     : ${menu.name}`);
-  //   console.log(`Price    : ${formatRupiah(menu.price)}`);
-  //   console.log(`Quantity : ${jumlah}`);
-  //   console.log(`Subtotal : ${formatRupiah(subtotal)}`);
-  //   console.log("----------------------");
-  // });
-
-  let totalItem = 0;
-  let totalHarga = 0;
-  for (let i = 0; i < cartItems.length; i++) {
-    const item = cartItems[i];
-    const subtotal = item.harga * item.quantity;
-    totalItem = totalItem + item.quantity;
-    totalHarga = totalHarga + subtotal;
-
-    // console.log(`${i+1}. `);
-  }
-
   await afterCart(prompt);
 }
 
@@ -66,7 +60,7 @@ async function afterCart(prompt) {
   if (choice === 1) {
     return;
   } else if (choice === 2) {
-    await mainMenu(prompt);
+    await menuSelection(menuCategories, prompt);
     return;
   } else if (choice === 3) {
     await checkOut(prompt);
@@ -80,7 +74,7 @@ async function afterCart(prompt) {
 }
 
 function formatRupiah(num) {
-  return "Rp. " + num.toLocaleString("id-ID");
+  return `Rp.${num.toLocaleString("id-ID")}`;
 }
 
 async function checkOut(prompt) {
@@ -139,7 +133,7 @@ async function checkOut(prompt) {
   const change = pay - grandTotal;
   const trx = {
     orderNo: Math.floor(100 + Math.random() * 900),
-    code: "MCD-" + Date.now().toString().slice(-6),
+    code: `MCD  ${Date.now().toString().slice(-6)}`,
     time: new Date().toLocaleString("id-ID"),
     customer: nameCst,
     items: cartItems.map(({ menu, jumlah }) => ({
@@ -148,10 +142,10 @@ async function checkOut(prompt) {
       amount: jumlah,
     })),
     subtotal: subTotalOrder,
-    tax: tax,
+    tax,
     total: grandTotal,
-    pay: pay,
-    change: change,
+    pay,
+    change,
   };
 
   showReceipt(trx);
