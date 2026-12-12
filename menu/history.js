@@ -7,9 +7,9 @@ export function addHistory(trx) {
 
 // Display History
 export default function displayHistory() {
-    console.log("\n  ===================== ");
-    console.log("  |   ORDER HISTORY    |");
-    console.log("  ===================== ");
+    console.log("\n  ┌───────────────────┐ ");
+    console.log("  |   ORDER HISTORY   |");
+    console.log("  └───────────────────┘ ");
 
     if (historyOrder.length === 0) {
         console.log("  Belum ada histori pesanan");

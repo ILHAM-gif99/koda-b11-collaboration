@@ -1,11 +1,10 @@
 import readline from "node:readline/promises";
 import verifyUserInput from "./utils/verification.js";
-import exit from "./utils/exit.js";
-import history from "./menu/history.js";
+import displayHistory from "./menu/history.js";
 import cart from "./menu/cart.js";
-import { menuCategories, cartItems } from "./data/items.js";
+import { menuCategories} from "./data/items.js";
 import exitMenu from "./utils/exit.js";
-import { orderMenu } from "./menu/main.js";
+import { categories } from "./menu/main.js";
 
 export const rl = readline.createInterface({
   input: process.stdin,
@@ -14,7 +13,17 @@ export const rl = readline.createInterface({
 
 async function prompt(question) {
   const res = await rl.question(question);
-  return parseInt(res.trim());
+  return res.trim();
+}
+
+export function separateWords(str) {
+  const upperChar = str.slice(0, 1).toUpperCase() + str.slice(1)
+  return upperChar.replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+
+async function ask(question) {
+  const res = await rl.question(question);
+  return res.trim();
 }
 
 let start = true;
@@ -30,23 +39,21 @@ do {
   console.log(" │  4. Exit             │");
   console.log("  ====================== ");
 
-  let selection = await prompt("Choose option: ");
+  const answer = await prompt("Choose option: ");
+  const selection = verifyUserInput.menuOption(answer, 1, 4);
 
   switch (selection) {
     case 1:
-      await orderMenu(prompt);
+      await categories(menuCategories,prompt,ask);
       break;
     case 2:
-      const result = await cart(cartItems, prompt, rl);
-      if (result === "exit") {
-        start = false;
-        exit(rl);
-      }
+      await cart(prompt);
       break;
     case 3:
-      history();
+      displayHistory();
       break;
     case 4:
+      start = false;
       exitMenu();
       break;
     default:
