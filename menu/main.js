@@ -21,7 +21,7 @@ const showMenu = (data) => {
   console.log(`===============   ${categoryMenu}  ===============\n`);
   items.forEach((item, index) => {
     console.log(
-      `${index}.   ${item.name}  : Rp.${item.price.toLocaleString("id-ID")}`,
+      `${index + 1}.   ${item.name}  : Rp.${item.price.toLocaleString("id-ID")}`,
     );
   });
   console.log("\n=============================================");
@@ -74,7 +74,7 @@ const categories = async (data, userAnswer) => {
     console.log(" |======================|");
     data.forEach((data, index) => {
       const [category] = Object.keys(data);
-      console.log(`${index}. ${category}`);
+      console.log(`${index + 1}. ${category}`);
     });
     console.log(" │   0. Keluar          │");
     console.log("  ====================== \n");
