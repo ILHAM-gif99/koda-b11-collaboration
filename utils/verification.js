@@ -21,23 +21,23 @@ const verifyUserInput = {
     }
   },
   quantiy: async (userAnswer) => {
-    let verify = true
-    while(verify){
+    let verify = true;
+    while (verify) {
       const input = await userAnswer("Masukan jumlah item : ");
       const inputCode = Number(input);
-      if (input=== "" || typeof inputCode !== "number"||inputCode <= 0) {
-        console.log("Inputan Salah!!")
+      if (input === "" || typeof inputCode !== "number" || inputCode <= 0) {
+        console.log("Inputan Salah!!");
       } else {
-        verify = false
+        verify = false;
         return inputCode;
       }
     }
   },
 
-  out : (input)=>{
-    if(input.trim().toLowerCase() === "keluar"){
+  out: (input) => {
+    if (input.trim().toLowerCase() === "keluar") {
       return false;
-    }else{
+    } else {
       return true;
     }
   },

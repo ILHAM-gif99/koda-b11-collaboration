@@ -1,5 +1,5 @@
-import  {addHistory}  from "./history.js";
-import  {menuSelection}  from "./main.js";
+import { addHistory } from "./history.js";
+import { menuSelection } from "./main.js";
 import verifyUserInput from "../utils/verification.js";
 
 export default async function cart(cartItems, prompt) {
@@ -29,13 +29,24 @@ export default async function cart(cartItems, prompt) {
     }
   }
 
-  cartItems.forEach(({ menu, jumlah, subtotal }) => {
-    console.log(`Nama     : ${menu.name}`);
-    console.log(`Price    : ${formatRupiah(menu.price)}`);
-    console.log(`Quantity : ${jumlah}`);
-    console.log(`Subtotal : ${formatRupiah(subtotal)}`);
-    console.log("----------------------");
-  });
+  // cartItems.forEach(({ menu, jumlah, subtotal }) => {
+  //   console.log(`Nama     : ${menu.name}`);
+  //   console.log(`Price    : ${formatRupiah(menu.price)}`);
+  //   console.log(`Quantity : ${jumlah}`);
+  //   console.log(`Subtotal : ${formatRupiah(subtotal)}`);
+  //   console.log("----------------------");
+  // });
+
+  let totalItem = 0;
+  let totalHarga = 0;
+  for (let i = 0; i < cartItems.length; i++) {
+    const item = cartItems[i];
+    const subtotal = item.harga * item.quantity;
+    totalItem = totalItem + item.quantity;
+    totalHarga = totalHarga + subtotal;
+
+    // console.log(`${i+1}. `);
+  }
 
   await afterCart(prompt);
 }

@@ -6,10 +6,10 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    let newObj = {}
-    newObj.menu = obj
-    newObj.jumlah = quantity
-    newObj.subtotal = obj.price * quantity
+    let newObj = {};
+    newObj.menu = obj;
+    newObj.jumlah = quantity;
+    newObj.subtotal = obj.price * quantity;
     cartItems.push(newObj);
   }
 };
@@ -31,14 +31,16 @@ const menuSelection = async (data, userAnswer) => {
 
   while (show) {
     showMenu(data);
-    let [item]=Object.values(data)
-    let answer = await userAnswer("Pilih menu pilihan anda : ")
+    let [item] = Object.values(data);
+
+    let answer = await userAnswer("Pilih menu pilihan anda : ");
     if (answer == "keluar") {
       show = false;
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
+
       if (itemSelect) {
-        let quan = await verifyUserInput.quantiy(userAnswer)
+        let quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {
           addToCart(itemSelect, quan);
           console.log("Berhasil ditambahkan ke Keranjang");
@@ -61,17 +63,17 @@ const menuSelection = async (data, userAnswer) => {
   }
 };
 
-const categories = async (data,userAnswer)=>{
+const categories = async (data, userAnswer) => {
   let show = true;
 
-  while(show){
-     console.log("  ====================== ");
+  while (show) {
+    console.log("  ====================== ");
     console.log(" |         MENU         │");
     console.log(" |======================|");
-    data.forEach((data,index)=>{
-      let [category] = Object.keys(data)
+    data.forEach((data, index) => {
+      let [category] = Object.keys(data);
       console.log(`${index}. ${category}`);
-    })
+    });
     console.log(" │   0. Keluar          │");
     console.log("  ====================== \n");
 
@@ -99,17 +101,16 @@ const categories = async (data,userAnswer)=>{
         await menuSelection(data[6], userAnswer);
         break;
       case 8:
-          await menuSelection(data[7], userAnswer);
-          break;
+        await menuSelection(data[7], userAnswer);
+        break;
       case 0:
-        show = false
+        show = false;
         break;
-      default :
-        console.log("input tidak diterima")
+      default:
+        console.log("input tidak diterima");
         break;
-    };
+    }
   }
-}
-
+};
 
 export { menuSelection, categories };
