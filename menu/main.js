@@ -7,10 +7,10 @@ const addToCart = (obj, quantity) => {
   if (exist) {
     exist.quantity += quantity;
   } else {
-    const newObj = {}
-    newObj.menu = obj
-    newObj.jumlah = quantity
-    newObj.subtotal = obj.price * quantity
+    const newObj = {};
+    newObj.menu = obj;
+    newObj.jumlah = quantity;
+    newObj.subtotal = obj.price * quantity;
     cartItems.push(newObj);
   }
 };
@@ -19,8 +19,10 @@ const showMenu = (data) => {
   const [categoryMenu] = Object.keys(data);
   const [items] = Object.values(data);
   console.log(`===============   ${categoryMenu}  ===============\n`);
-  items.forEach((item, index) => { 
-    console.log(`${index}.   ${item.name}  : Rp.${item.price.toLocaleString("id-ID")}`);
+  items.forEach((item, index) => {
+    console.log(
+      `${index}.   ${item.name}  : Rp.${item.price.toLocaleString("id-ID")}`,
+    );
   });
   console.log("\n=============================================");
   console.log("Ketik 'keluar' untuk kembali ke main menu\n");
@@ -33,14 +35,14 @@ const menuSelection = async (data, userAnswer) => {
 
   while (show) {
     showMenu(data);
-    const [item]=Object.values(data)
-    const answer = await userAnswer("Pilih menu pilihan anda : ")
+    const [item] = Object.values(data);
+    const answer = await userAnswer("Pilih menu pilihan anda : ");
     if (answer === "keluar") {
       show = false;
     } else {
-        const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
-        if (itemSelect) {
-        const quan = await verifyUserInput.quantiy(userAnswer)
+      const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
+      if (itemSelect) {
+        const quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {
           addToCart(itemSelect, quan);
           console.log("Berhasil ditambahkan ke Keranjang");
@@ -63,17 +65,17 @@ const menuSelection = async (data, userAnswer) => {
   }
 };
 
-const categories = async (data,userAnswer)=>{
+const categories = async (data, userAnswer) => {
   let show = true;
 
-  while(show){
-     console.log("  ====================== ");
+  while (show) {
+    console.log("  ====================== ");
     console.log(" |         MENU         │");
     console.log(" |======================|");
-    data.forEach((data,index)=>{
-      const [category] = Object.keys(data)
-      console.log(`${index}. ${category}`);
-    })
+    data.forEach((data, index) => {
+      const [category] = Object.keys(data);
+      console.log(`${index + 1}. ${category}`);
+    });
     console.log(" │   0. Keluar          │");
     console.log("  ====================== \n");
 
@@ -101,17 +103,16 @@ const categories = async (data,userAnswer)=>{
         await menuSelection(data[6], userAnswer);
         break;
       case 8:
-          await menuSelection(data[7], userAnswer);
-          break;
+        await menuSelection(data[7], userAnswer);
+        break;
       case 0:
-        show = false
+        show = false;
         break;
-      default :
-        console.log("input tidak diterima")
+      default:
+        console.log("input tidak diterima");
         break;
-    };
+    }
   }
-}
-
+};
 
 export { menuSelection, categories };
