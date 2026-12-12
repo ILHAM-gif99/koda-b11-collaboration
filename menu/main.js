@@ -39,8 +39,12 @@ const addToCart = (obj, quantity) => {
 const showMenu = (data) => {
   const category = Object.keys(data);
   const items = Object.values(data)[0];
-  console.log("=============== " + separateCamelCase(category.toString()) + " ===============\n");
- items.forEach((item, index) => {
+  console.log(
+    "=============== " +
+      separateCamelCase(category.toString()) +
+      " ===============\n",
+  );
+  items.forEach((item, index) => {
     console.log(index + 1 + ". " + item.name + " :" + formatRupiah(item.price));
   });
   console.log("\n=============================================");
@@ -60,6 +64,7 @@ const menuSelection = async (data, userAnswer) => {
       show = false;
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
+
       if (itemSelect) {
         const quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {

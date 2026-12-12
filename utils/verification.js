@@ -17,7 +17,7 @@ const verifyUserInput = {
     } else if (Number(inputCode) <= 0 || Number(inputCode) > menuLimit) {
       return false;
     } else {
-      return inputCode;
+      return inputCode - 1;
     }
   },
   quantiy: async (userAnswer) => {
