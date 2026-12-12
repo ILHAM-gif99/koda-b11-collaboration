@@ -18,15 +18,16 @@ function formatRupiah(num, { withDecimal = false } = {}) {
 }
 
 function separateCamelCase(str) {
-    let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
-    return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
+  let upperChar = str.slice(0, 1).toUpperCase() + str.slice(1);
+  return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
 }
 
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.menu.name === obj.name);
   if (exist) {
-    const idxCart = cartItems.findIndex((item) => item.menu.name === obj.name);
-    cartItems[idxCart].jumlah += quantity;
+    //   const idxCart = cartItems.findIndex((item) => item.menu.name === obj.name);
+    //   cartItems[idxCart].jumlah += quantity;
+    console.log(exist);
   } else {
     const newObj = {};
     newObj.menu = obj;
@@ -39,8 +40,12 @@ const addToCart = (obj, quantity) => {
 const showMenu = (data) => {
   const category = Object.keys(data);
   const items = Object.values(data)[0];
-  console.log("=============== " + separateCamelCase(category.toString()) + " ===============\n");
- items.forEach((item, index) => {
+  console.log(
+    "=============== " +
+      separateCamelCase(category.toString()) +
+      " ===============\n",
+  );
+  items.forEach((item, index) => {
     console.log(index + 1 + ". " + item.name + " :" + formatRupiah(item.price));
   });
   console.log("\n=============================================");
@@ -60,6 +65,7 @@ const menuSelection = async (data, userAnswer) => {
       show = false;
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
+
       if (itemSelect) {
         const quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {
