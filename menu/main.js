@@ -1,6 +1,6 @@
 import verifyUserInput from "../utils/verification.js";
 import { cartItems } from "../data/items.js";
-import { menuCategories } from "../data/items.js";
+// import { menuCategories } from "../data/items.js";
 
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.menu.name === obj.name);
@@ -71,9 +71,9 @@ const categories = async (data,userAnswer)=>{
      console.log("  ====================== ");
     console.log(" |         MENU         │");
     console.log(" |======================|");
-    data.forEach((data,index)=>{
-      const [category] = Object.keys(data)
-      console.log(`${index}. ${category}`);
+    data.forEach((menuData,index)=>{
+      const [category] = Object.keys(menuData)
+      console.log(`${index+1}. ${category}`);
     })
     console.log(" │   0. Keluar          │");
     console.log("  ====================== \n");
