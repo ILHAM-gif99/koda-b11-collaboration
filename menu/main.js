@@ -1,6 +1,22 @@
 import verifyUserInput from "../utils/verification.js";
 import { cartItems, menuCategories } from "../data/items.js";
 
+function formatRupiah(num, { withDecimal = false } = {}) {
+  const value = Number(num);
+
+  if (num === null || num === undefined || num === "" || Number.isNaN(value)) {
+    return " Rp.0";
+  }
+
+  const isNegative = value < 0;
+  const formattedNumber = new Intl.NumberFormat("id-ID", {
+    minimumFractionDigits: withDecimal ? 2 : 0,
+    maximumFractionDigits: withDecimal ? 2 : 0,
+  }).format(Math.abs(value));
+
+  return ` ${isNegative ? "-" : ""}Rp.${formattedNumber}`;
+}
+
 function separateCamelCase(str) {
     let upperChar = str.slice(0,1).toUpperCase() + str.slice(1)
     return upperChar.replace(/([a-z])([A-Z])/, "$1 $2");
@@ -19,8 +35,8 @@ const showMenu = (data) => {
   const category = Object.keys(data);
   const items = Object.values(data)[0];
   console.log("=============== " + separateCamelCase(category.toString()) + " ===============\n");
-  items.forEach((item, index) => {
-    console.log(index + 1 + ". " + item.name + " : " + item.price);
+ items.forEach((item, index) => {
+    console.log(index + 1 + ". " + item.name + " :" + formatRupiah(item.price));
   });
   console.log("\n=============================================");
   console.log("Ketik 'keluar' untuk kembali ke main menu\n");

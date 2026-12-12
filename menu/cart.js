@@ -69,10 +69,21 @@ async function afterCart(prompt) {
   }
 }
 
-function formatRupiah(num) {
-  return "Rp. " + num.toLocaleString("id-ID");
-}
+function formatRupiah(num, { withDecimal = false } = {}) {
+  const value = Number(num);
 
+  if (num === null || num === undefined || num === "" || Number.isNaN(value)) {
+    return " Rp.0";
+  }
+
+  const isNegative = value < 0;
+  const formattedNumber = new Intl.NumberFormat("id-ID", {
+    minimumFractionDigits: withDecimal ? 2 : 0,
+    maximumFractionDigits: withDecimal ? 2 : 0,
+  }).format(Math.abs(value));
+
+  return ` ${isNegative ? "-" : ""}Rp.${formattedNumber}`;
+}
 async function checkOut(prompt) {
   console.log("\n========= CHECKOUT =========");
 
@@ -86,7 +97,7 @@ async function checkOut(prompt) {
 
   cartItems.forEach(({ menu, jumlah, subtotal }, index) => {
     console.log(
-      `${index + 1}. ${menu.name} (${jumlah} x ${menu.price}) = ${formatRupiah(subtotal)}`,
+      `${index + 1}. ${menu.name} (${jumlah} x ${formatRupiah(menu.price)}) = ${formatRupiah(subtotal)}`,
     );
   });
   console.log("-------------------------------");

@@ -27,7 +27,7 @@ export default function displayHistory() {
         console.log("Customer      : " + order.customer);
         console.log("Waktu         : " + order.time);
         console.log("Item          : " + items);
-        console.log("Total Bayar   : Rp" + order.total.toLocaleString("id-ID"));
+        console.log(`Total Bayar   : ${formatRupiah(order.total)}`);
         console.log("================================");
     });
 }
