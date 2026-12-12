@@ -21,7 +21,7 @@ const showMenu = (data) => {
   console.log(`===============   ${categoryMenu}  ===============\n`);
   items.forEach((item, index) => {
     console.log(
-      `${index}.   ${item.name}  : Rp.${item.price.toLocaleString("id-ID")}`,
+      `${index + 1}.   ${item.name}  : Rp.${item.price.toLocaleString("id-ID")}`,
     );
   });
   console.log("\n=============================================");
