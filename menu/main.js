@@ -85,7 +85,7 @@ const menuSelection = async (data, userAnswer) => {
             } else if (cont === "n") {
               show = false;
               yn = false;
-            } else if (cont !== "y" || cont !== "n") {
+            } else {
               console.log("Your input is incorrect (enter only 'y' or 'n')");
             }
           }
