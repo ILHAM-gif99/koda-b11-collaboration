@@ -35,6 +35,7 @@ const menuSelection = async (data, userAnswer) => {
   let show = true;
 
   while (show) {
+    let yn = true;
     showMenu(data);
     const [item] = Object.values(data);
     const answer = await userAnswer("Pilih menu pilihan anda : ");
@@ -46,14 +47,21 @@ const menuSelection = async (data, userAnswer) => {
         const quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {
           addToCart(itemSelect, quan);
-          console.log("Berhasil ditambahkan ke Keranjang");
-          const cont = (
-            await userAnswer("Apakah ingin lanjut berbelanja ? (ya/tidak) : ")
-          )
-            .trim()
-            .toLowerCase();
-          if (cont === "tidak" || cont === "t") {
-            show = false;
+          console.log("Menu successfully added to cart!");
+          while (yn) {
+            const cont = (
+              await userAnswer("Do you want add another menu ? (y/n) : ")
+            )
+              .trim()
+              .toLowerCase();
+            if (cont === "y") {
+              yn = false;
+            } else if (cont === "n") {
+              show = false;
+              yn = false;
+            } else {
+              console.log("Your input is incorrect (enter only 'y' or 'n')");
+            }
           }
         } else {
           console.log("Jumlah tidak valid");
