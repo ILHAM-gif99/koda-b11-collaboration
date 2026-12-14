@@ -11,105 +11,129 @@ Features:
 
 This app is written using NodeJS.
 
-# PASTIKAN SEBELUM PULL REQUEST
+# CHECK BEFORE PULL REQUEST
 
-1. Pastikan pekerjaan tidak sedang dilakukan juga oleh orang lain (cek trello).
-2. Pastikan folder project sudah yang paling terbaru.
-3. Pastikan kodemu jalan di lokal.
-4. Gunakan `data/items.js` sebagai satu-satunya sumber data.
-5. Gunakan interface readline dari `index.js` saja agar tidak terjadi glitch terminal.
+1. Make sure the task is not being worked on by someone else (check trello).
+2. Make sure your project folder is up to date.
+3. Make sure your code runs locally.
+4. Use `src/state/` as the only source of data. Screens do not modify the state arrays directly. Call a function from `state/`.
+5. Use prompts from `@inquirer/prompts` (`select`, `input`, `number`, `confirm`). Do not build your own prompt with readline.
 
-# Fungsi folder
+# How to run
+
+```
+npm install
+npm start
+```
+
+# Folder structure
+
+```
+index.js                router loop and startup
+src/
+  state/
+    index.js            shared state object
+    menu.js             menu category and item data
+    cart.js             cart mutation functions
+    history.js          transaction history
+  screens/
+    <name>.js           one file for one screen
+  utils/
+    <name>.js           general helpers
+```
+
+# What goes in each folder
+
+| Folder         | Put here                                                                                         | Do not put here                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `src/state/`   | Shared data arrays and functions that change them, for example `addItem()` and `addHistory()`    | Printing, prompts, or any import of a prompt library               |
+| `src/screens/` | One `async` function per screen that prints, prompts, and returns `{ screen, data, message }`    | Data stored in the module scope, or direct changes to state arrays |
+| `src/utils/`   | General helpers that do not know the app flow, for example number formatting and screen clearing | Imports from `state/` or `screens/`                                |
+| `index.js`     | The router table and the router loop                                                             | Screen logic                                                       |
+
+When adding a new file, pick the folder by what the file does. A file that changes data goes in `state/`, a file the user interacts with goes in `screens/`, and a file that would work in any other CLI app goes in `utils/`.
+
+# What each folder does
 
 1. index.js
 
-   Merupakan menu utama. Terdapat import modules dan konfigurasi readline, serta pilihan untuk menuju:
-   - browse and order
-   - shopping cart
-   - transaction history
-   - exit
+   The screen router. It holds a `screens` table that maps a screen name to its function, and one loop that runs screens until the user exits. On each loop iteration the screen is cleared, then the screen is called with `data` and `message` from the previous screen.
 
-2. data/items.js
+2. src/state/index.js
 
-   Merupakan sumber data utama yang berisi kategori menu, nama makanan/minuman, serta harga masing-masing item.
+   The exported `state` object that holds all shared state. Every file imports the same object, so a change in one screen is visible to the next one. It contains `menu`, `cart`, and `history`.
 
-3. menu/cart.js
+3. src/state/menu.js
 
-   Merupakan file yang menggunakan array-of-object `cartItems` dari `data/items.js`, lalu melakukan update isi array-of-object `historyOrder` dan menampilkannya ke dalam konsol.
+   Menu category data, food and beverage names, and the price of each item.
 
-4. menu/history.js
+4. src/state/cart.js
 
-   Merupakan file yang menggunakan data `historyOrder` dari `data/items.js`, lalu menampilkannya ke dalam konsol.
+   Functions that change the cart: `addItem(item, quantity)` and `clearCart()`.
 
-5. menu/main.js
+5. src/state/history.js
 
-   Merupakan file yang menampilkan daftar menu berdasarkan array-of-object `menuCategories` dari `data/items.js`, lalu melakukan pemanggilan `utils/orderMenu.js` dengan mengirimkan data kategori makanan yang dipilih.
+   `addHistory(trx)` adds a transaction to the history.
 
-6. utils/verification.js
+6. src/screens/
 
-   Merupakan file untuk mengecek apakah input sudah sesuai atau belum. Silakan gunakan ini di setiap pertanyaan readline baru. Jika ada kondisi yang tidak tersedia, silakan tambahkan sebelum pemanggilan fungsi ini.
+   One file for one screen. Each screen is an `async` function that prints its view, asks for input, then returns `{ screen, data, message }`. The next screen name is looked up in the router table in `index.js`.
 
-7. utils/exit.js
+   - main.js: main menu. Options to go to categories, cart, history, or exit.
+   - category.js: category list. The choice is passed to the item screen through `data.categoryIndex`.
+   - item.js: item list per category with the order quantity. After an item is added, the user returns to the item list with a status message.
+   - cart.js: cart contents. If empty, only order and back are available. If it has items, checkout, order again, and back are available.
+   - checkout.js: payment confirmation, customer name, and payment amount. The transaction is saved to history through `addHistory`, and the cart is emptied through `clearCart`.
+   - receipt.js: transaction receipt. The user presses Enter to go back to the main menu.
+   - history.js: list of past transactions. The user presses Enter to go back to the main menu.
 
-   Merupakan file untuk keluar dari flow readline. Panggil fungsi ini hanya jika pengguna memutuskan keluar melalui menu.
+7. src/utils/display.js
 
-8. /utils/orderMenu.js (Dapat disesuaikan)
+   `clearScreen()` clears the terminal screen.
 
-   Merupakan file untuk melakukan pemesanan makanan. Menerima data kategori makanan yang dipilih dari file `menu/main.js` lalu melakukan update data `cartItems` di `data/items.js`
+8. src/utils/format.js
 
-> **_Jika ada fungsi / file yang belum dicantumkan, silakan lakukan pull request fungsi / file yang bersangkutan._**
+   `formatRupiah()` formats prices. `separateCamelCase()` and `formatCategoryLabel()` format category names.
 
-> **Agar program berjalan, gunakan fungsi prompt dari index.js yang diterima melalui parameter, jangan buat readline baru.**
+9. src/utils/exit.js
+
+   `exitMenu()` prints the goodbye message, then ends the program. The router calls it after the loop finishes.
+
+> **_If a function or file is not listed here, please make a pull request for that function or file._**
+
+> **Screens must not import each other. A screen only returns the name of the next screen, and the router runs it. If a screen needs to change data, call a function from `src/state/`.**
 
 ```mermaid
-
 flowchart TB
+    start@{ shape: circle }
+    router@{ label: router loop in **index.js** }
+    main@{ label: main }
+    category@{ label: category }
+    item@{ label: item }
+    cart@{ label: cart }
+    checkout@{ label: checkout }
+    receipt@{ label: receipt }
+    history@{ label: history }
+    exit@{ label: exitMenu in **utils/exit.js** }
+    stop@{ shape: dbl-circ }
 
-start@{ shape: circle }
-displayMenu@{ label: main menu in **index.js** }
-input@{ shape: lean-r, label: selected }
-toMainMenu@{ shape: diam, label: selected == 1 }
-toCart@{ shape: diam, label: selected == 2 }
-toHistory@{ shape: diam, label: selected == 3 }
-toExit@{ shape: diam, label: selected == 4 }
-main@{ label: function at **menu/main.js** }
-order@{ label: function to order }
-cart@{ label: function at **menu/cart.js** }
-history@{ label: function at **menu/history.js** }
-exit@{ label: function at **utils/exit.js** }
-stop@{ shape: dbl-circ }
-
-start ---> displayMenu ---> input ---> toMainMenu
-toMainMenu -- true  --> main
-toMainMenu -- false --> toCart
-toCart     -- true  --> cart
-toCart     -- false --> toHistory
-toHistory  -- true  --> history
-toHistory  -- false --> toExit
-toExit     -- true  --> exit ---> stop
-toExit     -- false --> displayMenu
-
-inputCategory@{ shape: lean-r, label: menuCategory }
-verification1@{ label: function at **utils/verification.js**}
-verification2@{ label: function at **utils/verification.js**}
-isRealCategory@{ shape: diam, label: menuCategory == true }
-
-main ---> inputCategory ---> verification1 ---> isRealCategory
-isRealCategory -- true  --> order
-isRealCategory -- false --> inputCategory
-
-inputMenu@{ shape: lean-r, label: items }
-isRealItems@{ shape: diam, label: items == true}
-inputAmount@{ shape: lean-r, label: amount }
-isRealAmount@{ shape: lean-r, label: amount > 0 }
-
-order ---> inputMenu ---> verification2 ---> isRealItems
-isRealItems -- true  --> inputAmount
-isRealItems -- false --> inputMenu
-inputAmount ---> isRealAmount
-isRealAmount -- true  --> cart
-isRealAmount -- false  --> inputAmount
-
-cart ---> inputCheckout ---> history ---> displayMenu
-
+    start ---> router
+    router ---> main
+    main --> category
+    main --> cart
+    main --> history
+    main --> exit
+    category --> item
+    item --> category
+    item --> item
+    cart --> category
+    cart --> checkout
+    cart --> main
+    checkout --> cart
+    checkout --> receipt
+    receipt --> main
+    history --> main
+    exit ---> stop
 ```
+
+Each arrow in the diagram is one router loop iteration. A screen returns the next screen name, the loop calls that screen, and this continues until the user chooses to exit.

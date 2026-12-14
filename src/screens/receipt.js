@@ -1,0 +1,115 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { input } from "@inquirer/prompts";
+import { state } from "../state/index.js";
+import { formatRupiah } from "../utils/format.js";
+import { displayBanner } from "../utils/display.js";
+
+function printReceipt(trx) {
+  displayBanner();
+  console.log("");
+  const orderNo = `#${trx.orderNo}`;
+  console.log(" ┌────────────────────────────────────────────────────────┐");
+  console.log(" │                    McDonald's Cibubur                  │");
+  console.log(" ├────────────────────────────────────────────────────────┤");
+  console.log(` │ No. Pesanan : ${orderNo.padEnd(40)} │`);
+  console.log(` │ Kode Struk  : ${String(trx.code).padEnd(40)} │`);
+  console.log(` │ Waktu       : ${String(trx.time).padEnd(40)} │`);
+  console.log(` │ Pemesan     : ${String(trx.customer).padEnd(40)} │`);
+  console.log(" ├────────────────────────────────────────────────────────┤");
+
+  trx.items.forEach((item, index) => {
+    const totalItem = item.price * item.amount;
+    const formattedStr = `${item.amount}x @ ${formatRupiah(item.price)}`;
+    console.log(
+      ` │ ${(index + 1).toString().padStart(2)}. ${item.name.padEnd(50)} │`,
+    );
+    console.log(
+      ` │     ${formattedStr.padEnd(36)}${formatRupiah(totalItem).padStart(14)} │`,
+    );
+  });
+
+  console.log(" ├────────────────────────────────────────────────────────┤");
+  console.log(
+    ` │ Order Total     :${formatRupiah(trx.subtotal).padStart(37)} │`,
+  );
+  console.log(` │ PB1 10%         :${formatRupiah(trx.tax).padStart(37)} │`);
+  console.log(` │ TOTAL Payment   :${formatRupiah(trx.total).padStart(37)} │`);
+  console.log(` │ Cash            :${formatRupiah(trx.pay).padStart(37)} │`);
+  console.log(` │ Change          :${formatRupiah(trx.change).padStart(37)} │`);
+  console.log(" ├────────────────────────────────────────────────────────┤");
+  console.log(" │        Thank you for visiting and ordering our         │");
+  console.log(" │              menu at McDonald's Cibubur                │");
+  console.log(" └────────────────────────────────────────────────────────┘");
+}
+
+export async function receiptScreen(data) {
+  const trx = state.history.find((order) => order.orderNo === data.orderNo);
+
+  printReceipt(trx);
+
+  const savedPath = await exportReceiptToTxt(trx);
+  console.log(`\n[✓] Receipt saved to: ${savedPath}`);
+
+  await input({
+    message: "Press Enter to continue...",
+  });
+
+  return {
+    screen: "main",
+    data: {},
+    message: "Payment successful.",
+  };
+}
+
+async function exportReceiptToTxt(trx) {
+  const orderNo = `#${trx.orderNo}`;
+  const cleanCode = String(trx.code).replace(/\s+/g, "-");
+  const totalQty = trx.items.reduce((sum, item) => sum + item.amount, 0);
+
+  const lines = [
+    "====================================================",
+    "                 McDONALD'S CIBUBUR                 ",
+    "====================================================",
+    `Order No.    : ${orderNo}`,
+    `Receipt Code : ${cleanCode}`,
+    `Date & Time  : ${trx.time}`,
+    `Customer     : ${trx.customer}`,
+    "----------------------------------------------------",
+    "ORDER ITEMS                                 SUBTOTAL",
+    "----------------------------------------------------",
+  ];
+
+  trx.items.forEach((item, index) => {
+    const subtotal = formatRupiah(item.price * item.amount);
+    const detail = `   ${item.amount} x ${formatRupiah(item.price)}`;
+    lines.push(`${index + 1}. ${item.name}`);
+    lines.push(`${detail.padEnd(36)}${subtotal.padStart(16)}`);
+  });
+
+  lines.push(
+    "----------------------------------------------------",
+    `Subtotal (${totalQty} ${totalQty > 1 ? "Items" : "Item"})`.padEnd(36) +
+      formatRupiah(trx.subtotal).padStart(16),
+    `${"Tax / PB1 (10%)".padEnd(36)}${formatRupiah(trx.tax).padStart(16)}`,
+    "====================================================",
+    `${"TOTAL PAYMENT".padEnd(36)}${formatRupiah(trx.total).padStart(16)}`,
+    `${"Cash".padEnd(36)}${formatRupiah(trx.pay).padStart(16)}`,
+    `${"Change".padEnd(36)}${formatRupiah(trx.change).padStart(16)}`,
+    "====================================================",
+    "    Thank you for visiting and ordering with us!    ",
+    "    Please keep this receipt as proof of payment    ",
+    "====================================================",
+  );
+
+  const folderName = "receipts";
+  await mkdir(folderName, { recursive: true });
+
+  const filePath = path.join(
+    folderName,
+    `receipt-${trx.orderNo}-${cleanCode}.txt`,
+  );
+  await writeFile(filePath, `${lines.join("\n")}\n`, "utf8");
+
+  return filePath;
+}

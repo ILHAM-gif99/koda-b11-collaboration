@@ -58,7 +58,6 @@ const verifyUserInput = {
   nonEmptyText: (input) => {
     return String(input).trim().length > 0;
   },
-
   payment: (input, grandTotal) => {
     const trimmed = String(input).trim();
     if (trimmed === "") {
