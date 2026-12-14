@@ -98,6 +98,10 @@ export async function checkoutScreen(data) {
   addHistory(trx);
   clearCart();
 
+  await input({
+    message: "Payment Successfull, Press Enter to continue....",
+  })
+
   return {
     screen: "receipt",
     data: { orderNo: trx.orderNo },
