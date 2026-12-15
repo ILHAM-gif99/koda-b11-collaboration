@@ -35,7 +35,10 @@ function printReceipt(trx) {
   console.log(
     ` │ Order Total     :${formatRupiah(trx.subtotal).padStart(37)} │`,
   );
+  
   console.log(` │ PB1 10%         :${formatRupiah(trx.tax).padStart(37)} │`);
+  console.log(` | Promo Code      :${trx.promo.padStart(37)} | `)
+  console.log(` | Discount        :${formatRupiah(trx.discount).padStart(37)} | `)
   console.log(` │ TOTAL Payment   :${formatRupiah(trx.total).padStart(37)} │`);
   console.log(` │ Cash            :${formatRupiah(trx.pay).padStart(37)} │`);
   console.log(` │ Change          :${formatRupiah(trx.change).padStart(37)} │`);
