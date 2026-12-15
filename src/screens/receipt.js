@@ -30,12 +30,29 @@ function printReceipt(trx) {
       ` │     ${formattedStr.padEnd(36)}${formatRupiah(totalItem).padStart(14)} │`,
     );
   });
-
-  console.log(" ├────────────────────────────────────────────────────────┤");
-  console.log(
+  if (!trx.promo) {
+    console.log(" ├────────────────────────────────────────────────────────┤");
+    console.log(
+      ` │ Order Total     :${formatRupiah(trx.subtotal).padStart(37)} │`,
+    );
+    
+    console.log(` │ PB1 10%         :${formatRupiah(trx.tax).padStart(37)} │`);
+    console.log(` │ TOTAL Payment   :${formatRupiah(trx.total).padStart(37)} │`);
+    console.log(` │ Cash            :${formatRupiah(trx.pay).padStart(37)} │`);
+    console.log(` │ Change          :${formatRupiah(trx.change).padStart(37)} │`);
+    console.log(" ├────────────────────────────────────────────────────────┤");
+    console.log(" │        Thank you for visiting and ordering our         │");
+    console.log(" │              menu at McDonald's Cibubur                │");
+    console.log(" └────────────────────────────────────────────────────────┘");
+  } else {
+    console.log(" ├────────────────────────────────────────────────────────┤");
+    console.log(
     ` │ Order Total     :${formatRupiah(trx.subtotal).padStart(37)} │`,
   );
+  
   console.log(` │ PB1 10%         :${formatRupiah(trx.tax).padStart(37)} │`);
+  console.log(` │ Promo Code      :${(trx.promo || "-").padStart(37)} │`);
+  console.log(` │ Discount        :${formatRupiah(trx.discount).padStart(37)} │`);
   console.log(` │ TOTAL Payment   :${formatRupiah(trx.total).padStart(37)} │`);
   console.log(` │ Cash            :${formatRupiah(trx.pay).padStart(37)} │`);
   console.log(` │ Change          :${formatRupiah(trx.change).padStart(37)} │`);
@@ -43,7 +60,9 @@ function printReceipt(trx) {
   console.log(" │        Thank you for visiting and ordering our         │");
   console.log(" │              menu at McDonald's Cibubur                │");
   console.log(" └────────────────────────────────────────────────────────┘");
+  }
 }
+
 
 export async function receiptScreen(data) {
   const trx = state.history.find((order) => order.orderNo === data.orderNo);
