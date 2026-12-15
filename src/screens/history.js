@@ -32,8 +32,7 @@ export async function historyScreen(data) {
         .filter((order) =>
           `${order.orderNo} ${order.customer}`.toLowerCase().includes(query),
         )
-        .map((order) => {
-          ({
+        .map((order) => {({
           name: `#${order.orderNo} | ${order.customer} | ${order.total} | ${order.time}`,
           value: order.orderNo,
         })});
