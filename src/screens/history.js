@@ -33,8 +33,7 @@ export async function historyScreen(data) {
           `${order.orderNo} ${order.customer}`.toLowerCase().includes(query),
         )
         .map((order) => {
-          console.log("ordernya apa isinya cok", order)
-          return({
+          ({
           name: `#${order.orderNo} | ${order.customer} | ${order.total} | ${order.time}`,
           value: order.orderNo,
         })});
