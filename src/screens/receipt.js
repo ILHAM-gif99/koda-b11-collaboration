@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { input } from "@inquirer/prompts";
+import { input, select } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { formatRupiah } from "../utils/format.js";
 import { displayBanner } from "../utils/display.js";
@@ -47,23 +47,37 @@ function printReceipt(trx) {
 
 export async function receiptScreen(data) {
   const trx = state.history.find((order) => order.orderNo === data.orderNo);
-
-  printReceipt(trx);
-  try {
-    const savedPath = await exportReceiptToTxt(trx);
-    console.log(`\n[✓] Receipt saved to: ${savedPath}`);
-  } catch (err) {
-    console.log(`\n[!] Failed to export receipt: ${err.message}`);
+  if (!trx) {
+    throw new Error(`Order ${data.orderNo} was not found in history.`);
   }
 
-  await input({
-    message: "Press Enter to continue...",
+  printReceipt(trx);
+
+  const printed = await select({
+    message: "Would you like to save the receipt to a text file?",
+    choices: [
+      { name: "Yes", value: "yes" },
+      { name: "No", value: "no" },
+    ],
   });
+
+  if (printed === "yes") {
+    const savedPath = await exportReceiptToTxt(trx);
+    console.log(`\n[✓] Receipt saved to: ${savedPath}`);
+    await input({
+      message: "Press Enter to continue...",
+    });
+    return {
+      screen: "main",
+      data: {},
+      message: "Receipt saved successfully.",
+    };
+  }
 
   return {
     screen: "main",
     data: {},
-    message: "Payment successful.",
+    message: "Receipt was not saved.",
   };
 }
 
@@ -118,3 +132,5 @@ async function exportReceiptToTxt(trx) {
 
   return filePath;
 }
+
+export { exportReceiptToTxt };
