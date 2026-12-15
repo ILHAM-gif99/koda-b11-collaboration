@@ -16,7 +16,7 @@ export async function historyScreen(data) {
   if (state.history.length === 0) {
     console.log("│      No order history yet, Please place your order    │");
     console.log("└───────────────────────────────────────────────────────┘");
-}
+  }
 
   if (state.history.length === 0) {
     await input({ message: "Press Enter to return to the main menu..." });
