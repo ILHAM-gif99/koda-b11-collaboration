@@ -1,16 +1,16 @@
-import { mainScreen } from "./src/screens/main.js";
-import { categoryScreen } from "./src/screens/category.js";
-import { itemScreen } from "./src/screens/item.js";
-import { cartScreen } from "./src/screens/cart.js";
-import { checkoutScreen } from "./src/screens/checkout.js";
-import { receiptScreen } from "./src/screens/receipt.js";
-import { historyScreen } from "./src/screens/history.js";
-import exitMenu from "./src/utils/exit.js";
-import { clearScreen, displaySpinner } from "./src/utils/display.js";
-import fetchMenuCategories from "./src/state/menu.js";
-import { state } from "./src/state/index.js";
 import { select } from "@inquirer/prompts";
+import { cartScreen } from "./src/screens/cart.js";
+import { categoryScreen } from "./src/screens/category.js";
+import { checkoutScreen } from "./src/screens/checkout.js";
+import { historyScreen } from "./src/screens/history.js";
+import { itemScreen } from "./src/screens/item.js";
+import { mainScreen } from "./src/screens/main.js";
+import { receiptScreen } from "./src/screens/receipt.js";
 import { recommendationScreen } from "./src/screens/recommendation.js";
+import { state } from "./src/state/index.js";
+import fetchMenuCategories from "./src/state/menu.js";
+import { clearScreen, displaySpinner } from "./src/utils/display.js";
+import exitMenu from "./src/utils/exit.js";
 
 const screens = {
   main: mainScreen,
@@ -45,21 +45,24 @@ const loadApp = async function () {
     if (err.name === "ExitPromptError") {
       exitMenu();
     }
+    console.error(`\n[Error Detail]: ${err.message}`);
+    try {
+      const tryLoad = await select({
+        message: "Failed to load. Do you want to reload the app?",
+        choices: [
+          { name: "Yes", value: true },
+          { name: "No", value: false },
+        ],
+      });
 
-    const tryLoad = await select({
-      message: "Failed to load. Do you want to reload the app?",
-      choices: [
-        { name: "Yes", value: true },
-        { name: "No", value: false },
-      ],
-    });
-
-    if (tryLoad) {
-      await loadApp();
-    } else {
+      if (tryLoad) {
+        await loadApp();
+      } else {
+        exitMenu();
+      }
+    } catch {
       exitMenu();
     }
-    throw err;
   }
 };
 
