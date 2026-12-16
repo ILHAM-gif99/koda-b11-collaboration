@@ -11,6 +11,7 @@ export async function mainScreen() {
       { name: "Menu List", value: "category" },
       { name: "Shopping Cart", value: "cart" },
       { name: "Order History", value: "history" },
+      { name: "Analytics", value: "analytics" },
       { name: "Exit", value: "exit" },
     ],
   });

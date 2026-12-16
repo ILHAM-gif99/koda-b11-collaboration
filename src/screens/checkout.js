@@ -5,6 +5,7 @@ import { findPromo } from "../state/promo.js";
 import { printCheckout } from "../state/checkout.js";
 import { dateTimeFormat } from "../utils/format.js";
 import { clearScreen } from "../utils/display.js";
+import { clearCart } from "../state/cart.js";
 
 const rateTax = 0.1;
 
@@ -100,9 +101,8 @@ export async function checkoutScreen(data) {
     change,
   };
 
-  addHistory(trx);
-  state.cart = [];
-  clearScreen();
+  const { orderNo } = addHistory(trx);
+  clearCart();
 
   await input({
     message: "Payment Successfull, Press Enter to continue....",
@@ -110,7 +110,7 @@ export async function checkoutScreen(data) {
 
   return {
     screen: "receipt",
-    data: { orderNo: trx.orderNo },
+    data: { orderNo },
     message: "",
   };
 }
