@@ -102,6 +102,7 @@ export async function checkoutScreen(data) {
 
   addHistory(trx);
   state.cart = [];
+  clearScreen();
 
   await input({
     message: "Payment Successfull, Press Enter to continue....",
