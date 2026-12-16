@@ -5,6 +5,7 @@ import { findPromo } from "../state/promo.js";
 import { printCheckout } from "../state/checkout.js";
 import { dateTimeFormat } from "../utils/format.js";
 import { clearScreen } from "../utils/display.js";
+import { clearCart } from "../state/cart.js";
 
 const rateTax = 0.1;
 
@@ -110,6 +111,6 @@ export async function checkoutScreen(data) {
   return {
     screen: "receipt",
     data: { orderNo },
-    message: ""
+    message: "",
   };
 }
