@@ -16,7 +16,7 @@ export function addItem(item, quantity, note) {
     menu: item,
     jumlah: quantity,
     subtotal: item.price * quantity,
-    note: note || "",
+    note: note || ""
   };
   state.cart.push(newEntry);
   return newEntry;
@@ -24,11 +24,11 @@ export function addItem(item, quantity, note) {
 
 export async function clearCart() {
   const choice = await select({
-    message: "Choose an option:",
+    message: "Are you sure?:",
     choices: [
-      { name: "Are you sure?", value: "yes" },
-      { name: "Cancel", value: "no" },
-    ],
+      { name: "Yes", value: "yes" },
+      { name: "Cancel", value: "no" }
+    ]
   });
   if (choice === "no") {
     return { screen: "cart", data: {}, message: "" };
