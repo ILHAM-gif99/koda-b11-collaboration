@@ -105,7 +105,7 @@ export async function checkoutScreen(data) {
     change
   };
 
-  addHistory(trx);
+  const { orderNo } = addHistory(trx);
   clearCart();
 
   await input({
@@ -114,7 +114,7 @@ export async function checkoutScreen(data) {
 
   return {
     screen: "receipt",
-    data: { orderNo: trx.orderNo },
+    data: { orderNo },
     message: ""
   };
 }
