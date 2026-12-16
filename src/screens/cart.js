@@ -83,12 +83,12 @@ export async function cartScreen(data) {
   }
 
   if (choice === "clear") {
-    clearCart();
+    await clearCart();
     return { screen: "cart", data: {}, message: "Cart Cleared!!!" };
   }
   if (choice === "remove") {
     await deleteCartItems();
-    return { screen: "cart", data: {}, message: "Item Removed!!!" };
+    return { screen: "cart", data: {}, message: "" };
   }
 
   return { screen: "checkout", data: {}, message: "" };
