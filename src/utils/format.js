@@ -7,6 +7,6 @@ export function formatRupiah(num) {
 
 export function dateTimeFormat(str) {
   const date = new TZDate(str, "Asia/Jakarta");
-  const hour = format("dd-MM-yyyy HH:mm:ss")(date);
+  const hour = format("EEEE, dd MMMM yyyy HH:mm")(date);
   return hour;
 }

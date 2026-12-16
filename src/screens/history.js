@@ -2,6 +2,8 @@ import { input, search } from "@inquirer/prompts";
 import { state } from "../state/index.js";
 import { displayBanner } from "../utils/display.js";
 import { cartBanner } from "../state/shared.js";
+import { dateTimeFormat } from "../utils/format.js";
+
 
 export async function historyScreen(data) {
   if (data.message) {
@@ -9,6 +11,7 @@ export async function historyScreen(data) {
   }
   displayBanner();
   cartBanner();
+  dateTimeFormat();
   console.log("");
   console.log("┌───────────────────────────────────────────────────────┐");
   console.log("│                     ORDER HISTORY                     │");
