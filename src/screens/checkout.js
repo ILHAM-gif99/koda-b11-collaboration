@@ -1,10 +1,12 @@
-import { confirm, input, number } from "@inquirer/prompts";
-import { state } from "../state/index.js";
-import { addHistory } from "../state/history.js";
-import { findPromo } from "../state/promo.js";
+import { confirm, input, select } from "@inquirer/prompts";
+import { clearCart } from "../state/cart.js";
 import { printCheckout } from "../state/checkout.js";
-import { dateTimeFormat } from "../utils/format.js";
+import { addHistory } from "../state/history.js";
+import { state } from "../state/index.js";
+import { findPromo } from "../state/promo.js";
 import { clearScreen } from "../utils/display.js";
+import { dateTimeFormat } from "../utils/format.js";
+
 
 const rateTax = 0.1;
 
@@ -28,14 +30,22 @@ export async function checkoutScreen(data) {
   printCheckout(subTotalOrder, initialTotals.tax, initialTotals.grandTotal);
 
   const promoCode = await input({
-    message: "Enter promo code (press Enter to skip): ",
+    message: `Enter promo code (press Enter to skip, type "cancel" to cancel): `,
     validate: (value) => {
-      if (!value.trim() || findPromo(value)) {
+      if (
+        value.trim().toLowerCase() === "cancel" ||
+        !value.trim() ||
+        findPromo(value)
+      ) {
         return true;
       }
       return "Promo code is not valid.";
     },
   });
+
+  if (promoCode.trim().toLowerCase() === "cancel") {
+    return { screen: "checkout", data: {}, message: "" };
+  }
   const promo = findPromo(promoCode);
 
   let discount = 0;
@@ -73,11 +83,43 @@ export async function checkoutScreen(data) {
     return { screen: "checkout", data: {}, message: "" };
   }
 
-  const pay = await number({
-    message: "Please enter payment amount: ",
-    min: grandTotal,
-    step: 0.01,
+  const paymentMethod = await select({
+    message: "Select payment method:",
+    choices: [
+      { name: "Cash", value: "Cash" },
+      { name: "QRIS", value: "QRIS" },
+      { name: "Debit Card", value: "Debit Card" },
+      { name: "E-Wallet (GoPay / OVO / Dana)", value: "E-Wallet" },
+    ],
   });
+
+  let pay = grandTotal;
+  if (paymentMethod === "Cash") {
+    const payInput = await input({
+      message: `Please enter payment amount (type "cancel" to cancel): `,
+      validate: (value) => {
+        const trimmed = value.trim();
+        if (trimmed.toLowerCase() === "cancel") {
+          return true;
+        }
+        const amount = Number(trimmed);
+        if (!trimmed || !Number.isFinite(amount)) {
+          return "Payment amount must be a number!";
+        }
+        if (amount < grandTotal) {
+          return `Payment amount must be at least Rp.${grandTotal}!`;
+        }
+        return true;
+      },
+    });
+
+    if (payInput.trim().toLowerCase() === "cancel") {
+      return { screen: "checkout", data: {}, message: "" };
+    }
+
+    pay = Number(payInput.trim());
+  }
+
 
   const change = pay - grandTotal;
   const trx = {
@@ -86,6 +128,7 @@ export async function checkoutScreen(data) {
     // time: new Date().toLocaleString("id-ID"),
     time: dateTimeFormat(new Date()),
     customer: customerName.trim(),
+    paymentMethod,
     items: state.cart.map(({ menu, jumlah }) => ({
       name: menu.name,
       price: menu.price,
@@ -100,9 +143,8 @@ export async function checkoutScreen(data) {
     change,
   };
 
-  addHistory(trx);
-  state.cart = [];
-  clearScreen();
+  const { orderNo } = addHistory(trx);
+  clearCart();
 
   await input({
     message: "Payment Successfull, Press Enter to continue....",
@@ -110,7 +152,7 @@ export async function checkoutScreen(data) {
 
   return {
     screen: "receipt",
-    data: { orderNo: trx.orderNo },
+    data: { orderNo },
     message: "",
   };
 }

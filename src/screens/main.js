@@ -1,6 +1,6 @@
 import { select } from "@inquirer/prompts";
-import { displayBanner } from "../utils/display.js";
 import { cartBanner } from "../state/shared.js";
+import { displayBanner } from "../utils/display.js";
 
 export async function mainScreen() {
   displayBanner();
@@ -11,6 +11,8 @@ export async function mainScreen() {
       { name: "Menu List", value: "category" },
       { name: "Shopping Cart", value: "cart" },
       { name: "Order History", value: "history" },
+      { name: "Analytics", value: "analytics" },
+      { name: "Sales Report", value: "report" },
       { name: "Exit", value: "exit" },
     ],
   });

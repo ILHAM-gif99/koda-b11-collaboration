@@ -1,4 +1,5 @@
 import { select } from "@inquirer/prompts";
+import { analyticsScreen } from "./src/screens/analytics.js";
 import { cartScreen } from "./src/screens/cart.js";
 import { categoryScreen } from "./src/screens/category.js";
 import { checkoutScreen } from "./src/screens/checkout.js";
@@ -7,6 +8,7 @@ import { itemScreen } from "./src/screens/item.js";
 import { mainScreen } from "./src/screens/main.js";
 import { receiptScreen } from "./src/screens/receipt.js";
 import { recommendationScreen } from "./src/screens/recommendation.js";
+import { reportScreen } from "./src/screens/report.js";
 import { state } from "./src/state/index.js";
 import fetchMenuCategories from "./src/state/menu.js";
 import { clearScreen, displaySpinner } from "./src/utils/display.js";
@@ -21,6 +23,8 @@ const screens = {
   receipt: receiptScreen,
   history: historyScreen,
   recommendation: recommendationScreen,
+  analytics: analyticsScreen,
+  report: reportScreen,
 };
 
 const loadApp = async function () {
@@ -46,6 +50,7 @@ const loadApp = async function () {
       exitMenu();
     }
     console.error(`\n[Error Detail]: ${err.message}`);
+    
     try {
       const tryLoad = await select({
         message: "Failed to load. Do you want to reload the app?",

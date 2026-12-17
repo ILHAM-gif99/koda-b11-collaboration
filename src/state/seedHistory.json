@@ -1,0 +1,372 @@
+[
+  {
+    "orderNo": 1001,
+    "code": "MCD  482913",
+    "time": "14-12-2026 07:15:32",
+    "customer": "Budi Santoso",
+    "items": [
+      {
+        "name": "Big Mac",
+        "price": 38000,
+        "amount": 1
+      },
+      {
+        "name": "Coca-Cola",
+        "price": 13000,
+        "amount": 1
+      }
+    ],
+    "subtotal": 51000,
+    "discount": 0,
+    "promo": null,
+    "tax": 5100,
+    "total": 56100,
+    "pay": 60000,
+    "change": 3900
+  },
+  {
+    "orderNo": 1002,
+    "code": "MCD  517604",
+    "time": "14-12-2026 07:42:10",
+    "customer": "Siti Aminah",
+    "items": [
+      {
+        "name": "Ayam Krispy McD",
+        "price": 19500,
+        "amount": 2
+      },
+      {
+        "name": "Sprite",
+        "price": 13000,
+        "amount": 1
+      }
+    ],
+    "subtotal": 52000,
+    "discount": 0,
+    "promo": null,
+    "tax": 5200,
+    "total": 57200,
+    "pay": 60000,
+    "change": 2800
+  },
+  {
+    "orderNo": 1003,
+    "code": "MCD  203847",
+    "time": "14-12-2026 08:03:54",
+    "customer": "Joko Prasetyo",
+    "items": [
+      {
+        "name": "Big Mac",
+        "price": 38000,
+        "amount": 1
+      },
+      {
+        "name": "Coca-Cola",
+        "price": 13000,
+        "amount": 1
+      },
+      {
+        "name": "Apple Pie",
+        "price": 11500,
+        "amount": 1
+      }
+    ],
+    "subtotal": 62500,
+    "discount": 0,
+    "promo": null,
+    "tax": 6250,
+    "total": 68750,
+    "pay": 70000,
+    "change": 1250
+  },
+  {
+    "orderNo": 1004,
+    "code": "MCD  761205",
+    "time": "14-12-2026 08:21:19",
+    "customer": "Dewi Lestari",
+    "items": [
+      {
+        "name": "Chicken Muffin with Egg",
+        "price": 34500,
+        "amount": 1
+      },
+      {
+        "name": "Hot Tea",
+        "price": 12000,
+        "amount": 1
+      }
+    ],
+    "subtotal": 46500,
+    "discount": 0,
+    "promo": null,
+    "tax": 4650,
+    "total": 51150,
+    "pay": 55000,
+    "change": 3850
+  },
+  {
+    "orderNo": 1005,
+    "code": "MCD  934816",
+    "time": "14-12-2026 09:05:47",
+    "customer": "Rizky Pratama",
+    "items": [
+      {
+        "name": "Big Mac",
+        "price": 38000,
+        "amount": 2
+      },
+      {
+        "name": "Coca-Cola",
+        "price": 13000,
+        "amount": 1
+      },
+      {
+        "name": "Apple Pie",
+        "price": 11500,
+        "amount": 1
+      }
+    ],
+    "subtotal": 100500,
+    "discount": 15075,
+    "promo": "HEMAT15",
+    "tax": 8543,
+    "total": 93968,
+    "pay": 95000,
+    "change": 1032
+  },
+  {
+    "orderNo": 1006,
+    "code": "MCD  158272",
+    "time": "14-12-2026 10:12:33",
+    "customer": "Agus Salim",
+    "items": [
+      {
+        "name": "PaMer 5",
+        "price": 83000,
+        "amount": 1
+      }
+    ],
+    "subtotal": 83000,
+    "discount": 0,
+    "promo": null,
+    "tax": 8300,
+    "total": 91300,
+    "pay": 95000,
+    "change": 3700
+  },
+  {
+    "orderNo": 1007,
+    "code": "MCD  607394",
+    "time": "14-12-2026 11:40:08",
+    "customer": "Maya Putri",
+    "items": [
+      {
+        "name": "Fish Fillet Burger",
+        "price": 29000,
+        "amount": 1
+      },
+      {
+        "name": "Fruit Tea Lemon",
+        "price": 13000,
+        "amount": 1
+      }
+    ],
+    "subtotal": 42000,
+    "discount": 0,
+    "promo": null,
+    "tax": 4200,
+    "total": 46200,
+    "pay": 50000,
+    "change": 3800
+  },
+  {
+    "orderNo": 1008,
+    "code": "MCD  825031",
+    "time": "14-12-2026 12:58:21",
+    "customer": "Fajar Nugroho",
+    "items": [
+      {
+        "name": "Ayam Krispy McD",
+        "price": 19500,
+        "amount": 1
+      },
+      {
+        "name": "Sprite",
+        "price": 13000,
+        "amount": 1
+      },
+      {
+        "name": "McFlurry Oreo",
+        "price": 14000,
+        "amount": 1
+      }
+    ],
+    "subtotal": 46500,
+    "discount": 4650,
+    "promo": "MCD10",
+    "tax": 4185,
+    "total": 46035,
+    "pay": 50000,
+    "change": 3965
+  },
+  {
+    "orderNo": 1009,
+    "code": "MCD  379426",
+    "time": "14-12-2026 14:16:45",
+    "customer": "Lina Marlina",
+    "items": [
+      {
+        "name": "Big Mac",
+        "price": 38000,
+        "amount": 1
+      },
+      {
+        "name": "Coca-Cola",
+        "price": 13000,
+        "amount": 1
+      }
+    ],
+    "subtotal": 51000,
+    "discount": 0,
+    "promo": null,
+    "tax": 5100,
+    "total": 56100,
+    "pay": 60000,
+    "change": 3900
+  },
+  {
+    "orderNo": 1010,
+    "code": "MCD  416978",
+    "time": "14-12-2026 15:37:02",
+    "customer": "Hendra Gunawan",
+    "items": [
+      {
+        "name": "Happy Meal Ayam Krispy McD",
+        "price": 39500,
+        "amount": 1
+      }
+    ],
+    "subtotal": 39500,
+    "discount": 0,
+    "promo": null,
+    "tax": 3950,
+    "total": 43450,
+    "pay": 45000,
+    "change": 1550
+  },
+  {
+    "orderNo": 1011,
+    "code": "MCD  592340",
+    "time": "15-12-2026 07:24:59",
+    "customer": "Putri Ayu",
+    "items": [
+      {
+        "name": "Chicken Muffin with Egg",
+        "price": 34500,
+        "amount": 1
+      },
+      {
+        "name": "Hot Tea",
+        "price": 12000,
+        "amount": 1
+      }
+    ],
+    "subtotal": 46500,
+    "discount": 0,
+    "promo": null,
+    "tax": 4650,
+    "total": 51150,
+    "pay": 55000,
+    "change": 3850
+  },
+  {
+    "orderNo": 1012,
+    "code": "MCD  870163",
+    "time": "15-12-2026 08:49:31",
+    "customer": "Dedi Kurniawan",
+    "items": [
+      {
+        "name": "Double Cheeseburger",
+        "price": 37700,
+        "amount": 1
+      },
+      {
+        "name": "Fanta",
+        "price": 13000,
+        "amount": 1
+      },
+      {
+        "name": "Choco Banana Pie",
+        "price": 17500,
+        "amount": 1
+      }
+    ],
+    "subtotal": 68200,
+    "discount": 0,
+    "promo": null,
+    "tax": 6820,
+    "total": 75020,
+    "pay": 80000,
+    "change": 4980
+  },
+  {
+    "orderNo": 1013,
+    "code": "MCD  249587",
+    "time": "15-12-2026 10:03:17",
+    "customer": "Ratna Sari",
+    "items": [
+      {
+        "name": "Ayam Spicy McD",
+        "price": 37000,
+        "amount": 1
+      },
+      {
+        "name": "Nasi Uduk McD",
+        "price": 11500,
+        "amount": 2
+      },
+      {
+        "name": "Coca-Cola",
+        "price": 13000,
+        "amount": 2
+      }
+    ],
+    "subtotal": 86000,
+    "discount": 0,
+    "promo": null,
+    "tax": 8600,
+    "total": 94600,
+    "pay": 95000,
+    "change": 400
+  },
+  {
+    "orderNo": 1014,
+    "code": "MCD  638041",
+    "time": "15-12-2026 11:26:50",
+    "customer": "Bambang Wijoyo",
+    "items": [
+      {
+        "name": "Chicken Muffin with Egg",
+        "price": 34500,
+        "amount": 1
+      },
+      {
+        "name": "Hashbrown",
+        "price": 8600,
+        "amount": 1
+      },
+      {
+        "name": "Hot Tea",
+        "price": 12000,
+        "amount": 1
+      }
+    ],
+    "subtotal": 55100,
+    "discount": 0,
+    "promo": null,
+    "tax": 5510,
+    "total": 60610,
+    "pay": 65000,
+    "change": 4390
+  }
+]
