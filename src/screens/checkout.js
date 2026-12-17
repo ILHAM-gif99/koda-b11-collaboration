@@ -1,11 +1,12 @@
-import { confirm, input } from "@inquirer/prompts";
-import { state } from "../state/index.js";
-import { addHistory } from "../state/history.js";
-import { findPromo } from "../state/promo.js";
-import { printCheckout } from "../state/checkout.js";
-import { dateTimeFormat } from "../utils/format.js";
-import { clearScreen } from "../utils/display.js";
+import { confirm, input, select } from "@inquirer/prompts";
 import { clearCart } from "../state/cart.js";
+import { printCheckout } from "../state/checkout.js";
+import { addHistory } from "../state/history.js";
+import { state } from "../state/index.js";
+import { findPromo } from "../state/promo.js";
+import { clearScreen } from "../utils/display.js";
+import { dateTimeFormat } from "../utils/format.js";
+
 
 const rateTax = 0.1;
 
@@ -82,29 +83,43 @@ export async function checkoutScreen(data) {
     return { screen: "checkout", data: {}, message: "" };
   }
 
-  const payInput = await input({
-    message: `Please enter payment amount (type "cancel" to cancel): `,
-    validate: (value) => {
-      const trimmed = value.trim();
-      if (trimmed.toLowerCase() === "cancel") {
-        return true;
-      }
-      const amount = Number(trimmed);
-      if (!trimmed || !Number.isFinite(amount)) {
-        return "Payment amount must be a number!";
-      }
-      if (amount < grandTotal) {
-        return `Payment amount must be at least Rp.${grandTotal}!`;
-      }
-      return true;
-    },
+  const paymentMethod = await select({
+    message: "Select payment method:",
+    choices: [
+      { name: "Cash", value: "Cash" },
+      { name: "QRIS", value: "QRIS" },
+      { name: "Debit Card", value: "Debit Card" },
+      { name: "E-Wallet (GoPay / OVO / Dana)", value: "E-Wallet" },
+    ],
   });
 
-  if (payInput.trim().toLowerCase() === "cancel") {
-    return { screen: "checkout", data: {}, message: "" };
+  let pay = grandTotal;
+  if (paymentMethod === "Cash") {
+    const payInput = await input({
+      message: `Please enter payment amount (type "cancel" to cancel): `,
+      validate: (value) => {
+        const trimmed = value.trim();
+        if (trimmed.toLowerCase() === "cancel") {
+          return true;
+        }
+        const amount = Number(trimmed);
+        if (!trimmed || !Number.isFinite(amount)) {
+          return "Payment amount must be a number!";
+        }
+        if (amount < grandTotal) {
+          return `Payment amount must be at least Rp.${grandTotal}!`;
+        }
+        return true;
+      },
+    });
+
+    if (payInput.trim().toLowerCase() === "cancel") {
+      return { screen: "checkout", data: {}, message: "" };
+    }
+
+    pay = Number(payInput.trim());
   }
 
-  const pay = Number(payInput.trim());
 
   const change = pay - grandTotal;
   const trx = {
@@ -113,6 +128,7 @@ export async function checkoutScreen(data) {
     // time: new Date().toLocaleString("id-ID"),
     time: dateTimeFormat(new Date()),
     customer: customerName.trim(),
+    paymentMethod,
     items: state.cart.map(({ menu, jumlah }) => ({
       name: menu.name,
       price: menu.price,
