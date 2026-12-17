@@ -30,14 +30,22 @@ export async function checkoutScreen(data) {
   printCheckout(subTotalOrder, initialTotals.tax, initialTotals.grandTotal);
 
   const promoCode = await input({
-    message: "Enter promo code (press Enter to skip): ",
+    message: `Enter promo code (press Enter to skip, type "cancel" to cancel): `,
     validate: (value) => {
-      if (!value.trim() || findPromo(value)) {
+      if (
+        value.trim().toLowerCase() === "cancel" ||
+        !value.trim() ||
+        findPromo(value)
+      ) {
         return true;
       }
       return "Promo code is not valid.";
     },
   });
+
+  if (promoCode.trim().toLowerCase() === "cancel") {
+    return { screen: "checkout", data: {}, message: "" };
+  }
   const promo = findPromo(promoCode);
 
   let discount = 0;

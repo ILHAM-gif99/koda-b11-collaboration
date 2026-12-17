@@ -29,7 +29,7 @@ export async function categoryScreen(data) {
       new Separator(),
       { name: "Back", value: null },
     ],
-    pageSize: choices.length + 2,
+    pageSize: choices.length + 4,
     loop: false,
   });
 

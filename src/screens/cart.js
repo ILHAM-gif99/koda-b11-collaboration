@@ -4,6 +4,7 @@ import { formatRupiah } from "../utils/format.js";
 import { displayBanner } from "../utils/display.js";
 import { clearCart } from "../state/cart.js";
 import { deleteCartItems } from "./dltitems.js";
+import { editCartQuantity } from "./editqty.js";
 
 function printCart() {
   displayBanner();
@@ -69,6 +70,7 @@ export async function cartScreen(data) {
       { name: "Order again", value: "order" },
       { name: "Clear Cart", value: "clear" },
       { name: "Remove Item", value: "remove" },
+      { name: "Edit Quantity", value: "edit" },
       new Separator(),
       { name: "Back", value: null },
     ],
@@ -88,6 +90,11 @@ export async function cartScreen(data) {
   }
   if (choice === "remove") {
     await deleteCartItems();
+    return { screen: "cart", data: {}, message: "" };
+  }
+
+  if (choice === "edit") {
+    await editCartQuantity();
     return { screen: "cart", data: {}, message: "" };
   }
 

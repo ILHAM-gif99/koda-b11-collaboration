@@ -16,10 +16,22 @@ export function addItem(item, quantity, note) {
     menu: item,
     jumlah: quantity,
     subtotal: item.price * quantity,
-    note: note || ""
+    note: note || "",
   };
   state.cart.push(newEntry);
   return newEntry;
+}
+
+export function updateItemQuantity(entry, newQuantity) {
+  if (newQuantity <= 0) {
+    const index = state.cart.indexOf(entry);
+    state.cart.splice(index, 1);
+    return { removed: true, entry };
+  }
+
+  entry.jumlah = newQuantity;
+  entry.subtotal = entry.jumlah * entry.menu.price;
+  return { removed: false, entry };
 }
 
 export async function clearCart() {
@@ -27,8 +39,8 @@ export async function clearCart() {
     message: "Are you sure?:",
     choices: [
       { name: "Yes", value: "yes" },
-      { name: "Cancel", value: "no" }
-    ]
+      { name: "Cancel", value: "no" },
+    ],
   });
   if (choice === "no") {
     return { screen: "cart", data: {}, message: "" };
