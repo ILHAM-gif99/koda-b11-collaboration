@@ -50,6 +50,7 @@ const loadApp = async function () {
       exitMenu();
     }
     console.error(`\n[Error Detail]: ${err.message}`);
+    
     try {
       const tryLoad = await select({
         message: "Failed to load. Do you want to reload the app?",
