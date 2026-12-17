@@ -1,11 +1,11 @@
-import { confirm, input, number } from "@inquirer/prompts";
-import { state } from "../state/index.js";
-import { addHistory } from "../state/history.js";
-import { findPromo } from "../state/promo.js";
-import { printCheckout } from "../state/checkout.js";
-import { dateTimeFormat } from "../utils/format.js";
-import { clearScreen } from "../utils/display.js";
+import { confirm, input, number, select } from "@inquirer/prompts";
 import { clearCart } from "../state/cart.js";
+import { printCheckout } from "../state/checkout.js";
+import { addHistory } from "../state/history.js";
+import { state } from "../state/index.js";
+import { findPromo } from "../state/promo.js";
+import { clearScreen } from "../utils/display.js";
+import { dateTimeFormat } from "../utils/format.js";
 
 const rateTax = 0.1;
 
@@ -74,11 +74,24 @@ export async function checkoutScreen(data) {
     return { screen: "checkout", data: {}, message: "" };
   }
 
-  const pay = await number({
-    message: "Please enter payment amount: ",
-    min: grandTotal,
-    step: 0.01,
+  const paymentMethod = await select({
+    message: "Select payment method:",
+    choices: [
+      { name: "Cash", value: "Cash" },
+      { name: "QRIS", value: "QRIS" },
+      { name: "Debit Card", value: "Debit Card" },
+      { name: "E-Wallet (GoPay / OVO / Dana)", value: "E-Wallet" },
+    ],
   });
+
+  let pay = grandTotal;
+  if (paymentMethod === "Cash") {
+    pay = await number({
+      message: "Please enter payment amount: ",
+      min: grandTotal,
+      step: 0.01,
+    });
+  }
 
   const change = pay - grandTotal;
   const trx = {
@@ -87,6 +100,7 @@ export async function checkoutScreen(data) {
     // time: new Date().toLocaleString("id-ID"),
     time: dateTimeFormat(new Date()),
     customer: customerName.trim(),
+    paymentMethod,
     items: state.cart.map(({ menu, jumlah }) => ({
       name: menu.name,
       price: menu.price,
